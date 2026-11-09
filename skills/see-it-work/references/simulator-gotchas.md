@@ -23,6 +23,26 @@ All are **from experience** (2026), not from official docs.
 - **Check:** `lsof -ti:8081 | xargs -n1 ps -o command= -p` and confirm the path,
   or read the "Starting project at" line in Metro's log.
 
+### A symlinked node_modules in a worktree shows "Welcome to Expo"
+- **Symptom:** an Expo Router app started from a worktree opens on Expo's
+  "Welcome to Expo" placeholder instead of your first screen, as if the app had no
+  screens at all. Seen on the Android emulator in November 2026.
+- **Cause:** the worktree's `node_modules` was a symlink to the main checkout's.
+  Why that leaves Expo Router with no screens was not pinned down. Replacing the
+  link with a real folder fixed it.
+- **Fix:** give the worktree its own `node_modules`. A hardlinked copy is quick and
+  uses almost no disk: `rm node_modules && cp -al <main checkout>/node_modules ./node_modules`
+  (both folders must be on the same disk). Only reuse it when the lockfiles match
+  (`cmp package-lock.json <main checkout>/package-lock.json`); otherwise install
+  fresh. Do the same for any nested package, like a `server/` folder.
+
+### The first tap after a test seed link can be lost
+- **Symptom:** on the Android emulator, a tap right after a test seed deep link
+  does nothing, so a working button looks broken.
+- **Cause:** the screen is still settling when the tap lands.
+- **Fix:** wait for the screen's anchor before tapping, and tap again before
+  deciding the button is broken.
+
 ### Captures do not reload JavaScript
 - **Symptom:** a fix does not show up in the next screenshot.
 - **Fix:** terminate the app (`xcrun simctl terminate <udid> <bundle id>`) before

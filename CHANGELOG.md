@@ -22,6 +22,12 @@
   ready, and leaves `git merge --ff-only` to the orchestrator that owns the main
   checkout. Fast-forward only keeps main identical to what was checked.
 
+- **`see-it-work`: two new simulator gotchas.** A worktree whose `node_modules` is a
+  symlink to another checkout made an Expo Router app open on "Welcome to Expo" with
+  no screens; a hardlinked copy (`cp -al`) fixed it. And the first tap after a test
+  seed link on the Android emulator is often lost while the screen settles, so wait
+  for the anchor and tap again before calling a button broken.
+
 - **`session-end`: a gotcha has to say what was measured, and label a guess.** An
   entry written while a fix was still unverified was read by the next session as the
   settled cause, which sent it to defend the wrong fix instead of re-reading the
