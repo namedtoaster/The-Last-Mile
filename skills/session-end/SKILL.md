@@ -143,9 +143,20 @@ Push to the destination in the settings [a branch].
   the agent rebases and checks again. If the rebase conflicts or the checks fail,
   say what is wrong and do not say it is ready. If no orchestrator exists to run the
   merge, the work never reaches main; tell the user the branch name and the one
-  command that lands it. Either way, name the main checkout's full path and the
-  machine or shell it lives in: a process on another filesystem cannot see that
-  path and will report the repo as missing.
+  command that lands it.
+
+  The handoff only works when the agent and whatever runs the merge are on the same
+  machine and filesystem, reading the same repo. A branch is a file under that
+  repo's `.git`, and nothing else can see it. An agent in a cloud sandbox, a
+  container, a VM or a separate clone commits to a copy the merger never sees, so
+  "ready" names a branch that is not there, and the work goes when the sandbox
+  does. A merger on the other side of a boundary (the Windows side of WSL, another
+  host) cannot see the path at all and reports the repo as missing. So before saying
+  ready, run `git rev-parse --git-common-dir` and confirm it is the `.git` of the
+  main checkout, and name that checkout's full path and the machine or shell it
+  lives in, so the merge runs there. If you are not in that repo, or cannot tell,
+  do not say ready: say where the commits actually live (machine, path, branch) and
+  what would move them across.
 
 Then check whether the repo runs checks on push (for example a `.github/workflows/`
 folder). If it does not, skip this part. If it does, find the run for your commit

@@ -2,6 +2,13 @@
 
 ## 0.2.0 (unreleased)
 
+- **`session-end`: a merge handoff needs the same machine and filesystem.** The
+  worktree fast-forward handoff only works when the orchestrator reads the same repo
+  the agent committed to. An agent in a cloud sandbox, container or separate clone
+  can say ready for a branch the orchestrator will never find. Step 7 now has the
+  agent confirm it shares the main checkout's `.git` before saying ready, and say
+  where the commits really are when it does not.
+
 - **`session-end`: an agent in a worktree cannot merge to main, so it hands off a
   fast-forward.** A coding agent started in its own git worktree is normally blocked
   from touching main, so a "push to main" step cannot finish from there. The push step
