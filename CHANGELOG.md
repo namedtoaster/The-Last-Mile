@@ -2,6 +2,13 @@
 
 ## 0.2.0 (unreleased)
 
+- **`session-end`: an agent in a worktree cannot merge to main, so it hands off a
+  fast-forward.** A coding agent started in its own git worktree is normally blocked
+  from touching main, so a "push to main" step cannot finish from there. The push step
+  now has the agent rebase onto the local main, re-run the checks and say the branch is
+  ready, and leaves `git merge --ff-only` to the orchestrator that owns the main
+  checkout. Fast-forward only keeps main identical to what was checked.
+
 - **`session-end`: a gotcha has to say what was measured, and label a guess.** An
   entry written while a fix was still unverified was read by the next session as the
   settled cause, which sent it to defend the wrong fix instead of re-reading the

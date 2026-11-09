@@ -129,6 +129,20 @@ Push to the destination in the settings [a branch].
   again. Only your own unpushed commits get replayed. Never force push and never
   rewrite commits that are already on the remote. If the rebase hits a conflict,
   stop and tell the user.
+- **Working in a git worktree that something else started:** a coding agent in its
+  own worktree is usually barred from touching main, by its harness or by the
+  orchestrator that launched it, so it cannot merge or push there even when the
+  settings say "push to main". Do not try, and do not report the work as landed.
+  Instead do the agent's half of a fast-forward: commit on the worktree's branch,
+  `git rebase main` (the local main), re-run the checks on the rebased branch, and
+  say plainly that the branch is ready. The orchestrator, which owns the main
+  checkout, then runs `git merge --ff-only <branch>` there. Fast-forward only is the
+  point: main ends up as exactly the commits that were checked, and if main moved in
+  the meantime the merge refuses instead of producing an untested merge commit, so
+  the agent rebases and checks again. If the rebase conflicts or the checks fail,
+  say what is wrong and do not say it is ready. If no orchestrator exists to run the
+  merge, the work never reaches main; tell the user the branch name and the one
+  command that lands it.
 
 Then check whether the repo runs checks on push (for example a `.github/workflows/`
 folder). If it does not, skip this part. If it does, find the run for your commit
