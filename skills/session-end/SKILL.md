@@ -132,7 +132,8 @@ Push to the destination in the settings [a branch].
 - **Working in a git worktree that something else started:** a coding agent in its
   own worktree is usually barred from touching main, by its harness or by the
   orchestrator that launched it, so it cannot merge or push there even when the
-  settings say "push to main". Do not try, and do not report the work as landed.
+  settings say "push to main". Do not try, do not work around the block (another
+  checkout, turning off the sandbox, a force), and do not report the work as landed.
   Instead do the agent's half of a fast-forward: commit on the worktree's branch,
   `git rebase main` (the local main), re-run the checks on the rebased branch, and
   say plainly that the branch is ready. The orchestrator, which owns the main
@@ -142,7 +143,9 @@ Push to the destination in the settings [a branch].
   the agent rebases and checks again. If the rebase conflicts or the checks fail,
   say what is wrong and do not say it is ready. If no orchestrator exists to run the
   merge, the work never reaches main; tell the user the branch name and the one
-  command that lands it.
+  command that lands it. Either way, name the main checkout's full path and the
+  machine or shell it lives in: a process on another filesystem cannot see that
+  path and will report the repo as missing.
 
 Then check whether the repo runs checks on push (for example a `.github/workflows/`
 folder). If it does not, skip this part. If it does, find the run for your commit
