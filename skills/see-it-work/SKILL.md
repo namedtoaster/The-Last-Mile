@@ -80,6 +80,9 @@ read the image yourself before saying anything about it.
   other apps installed, and one may be in front, or a system dialog may cover the
   screen. Then check the copy, build and worktree: a stale bundle or a Metro
   serving another checkout fakes a pass. See `references/simulator-gotchas.md`.
+- If several sessions share one device and take turns with a lock, use
+  `flock -o`. Plain `flock` lets the adb server it starts keep the lock forever
+  (`references/simulator-gotchas.md`).
 - If the bug is about layout near headers, modals or safe areas, use a simulator
   on the same major OS version as the person who reported it.
 - In a cloud session: use the browser preview (layer 5). Say in the same message

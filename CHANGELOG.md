@@ -2,6 +2,12 @@
 
 ## 0.2.0 (unreleased)
 
+- **`see-it-work`: lock a shared emulator with `flock -o`.** Sessions that take turns
+  on one emulator with plain `flock` locked each other out for good: the first `adb`
+  call starts the adb server inside the lock, the server inherits the locked file,
+  and it never exits. `-o` drops the lock when the command itself ends. Tested with a
+  background child on Linux: held without `-o`, free with it.
+
 - **`session-end`: a merge handoff needs the same machine and filesystem.** The
   worktree fast-forward handoff only works when the orchestrator reads the same repo
   the agent committed to. An agent in a cloud sandbox, container or separate clone

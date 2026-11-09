@@ -72,3 +72,20 @@ All are **from experience** (2026), not from official docs.
 ### Cameras and some system screens do not exist on a simulator
 - Screens that need a camera may never be reached and bounce back home. Mark
   those smoke cases as skipped with that reason, and check them on a device.
+
+### A lock around a shared emulator can stay held forever
+- **Symptom:** several sessions share one emulator or simulator and take turns
+  with `flock <lockfile> -c '<adb or maestro command>'`. After one session's first
+  command, every other session waits on the lock for good, though that command
+  finished long ago.
+- **Cause:** plain `flock` passes the locked file to the command, and every process
+  the command starts inherits it. The first `adb` call starts the adb server, which
+  keeps running in the background, so the server holds the lock until it is killed.
+  A Metro or a Maestro driver started inside the lock does the same.
+- **Check:** `lsof <lockfile>` (or `fuser -v <lockfile>`) while nothing should hold
+  it. A long lived `adb ... server` in the list is this trap.
+- **Fix:** use `flock -o <lockfile> -c '...'`. With `-o` the lock is let go when the
+  command itself exits, whatever it left running. To free a stuck lock now, restart
+  the adb server once outside the lock (`adb kill-server && adb start-server`).
+  Tested on Linux with util-linux `flock`, November 2026: without `-o` a background
+  child kept the lock, with `-o` it did not.
