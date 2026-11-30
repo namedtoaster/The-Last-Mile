@@ -1,13 +1,10 @@
 Source: https://www.revenuecat.com/docs/getting-started/installation/reactnative
-Fetched: 2026-11-23
+Fetched: 2026-11-30
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 On this page
 AI agents: the complete RevenueCat documentation index is available at llms.txt. A Markdown version of this page is available at this URL.
 This tutorial shows you how to install the RevenueCat SDK in your React Native app. By the end, you'll have the SDK added to your project with npm or yarn, verified with a successful build, and be ready to configure the SDK.
-
-⚠️Upcoming CocoaPods support change
-RevenueCat React Native SDK version 12 will require Swift Package Manager (SPM) for RevenueCat's iOS dependencies. Migrate to SPM before upgrading to version 12. SPM support in React Native and Expo is currently experimental. The CocoaPods instructions below apply to SDK 11. Existing published CocoaPods versions remain available.
 
 ## Prerequisites​
 
@@ -17,7 +14,7 @@ You need the following before you start:
 
 - A project in your RevenueCat account.
 
-- A React Native app (version 0.80 or later) open in your editor.
+- A React Native app (version 0.88 or later) open in your editor.
 
 Using Expo? See Using RevenueCat with Expo instead — Expo projects install the same SDK with Expo's own tooling.
 
@@ -33,9 +30,11 @@ npm install --save react-native-purchases react-native-purchases-ui
 
 yarn add react-native-purchases react-native-purchases-ui
 
-The React Native CLI installs the SDK's iOS native dependencies (CocoaPods) automatically the first time you run the app, so there's nothing else to install.
+On iOS, install matching core and UI versions and use Swift Package Manager (SPM) for RevenueCat's native dependencies. Follow the SPM migration guide.
 
-If you build with Xcode 27, add the post_install hook from CocoaPods builds fail with a deployment target error to your ios/Podfile.
+SPM support in React Native is currently experimental. If your iOS build still uses CocoaPods to install RevenueCat, use matching 11.x versions of the core and UI packages. For Expo apps, review the Expo SPM limitations before upgrading.
+
+For SDK 11 CocoaPods builds with Xcode 27, add the post_install hook from CocoaPods builds fail with a deployment target error to your ios/Podfile.
 
 ### Other installation methods​
 

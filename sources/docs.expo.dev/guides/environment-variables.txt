@@ -1,5 +1,5 @@
 Source: https://docs.expo.dev/guides/environment-variables/
-Fetched: 2026-11-09
+Fetched: 2026-11-30
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 This documentation is available as Markdown for AI agents and LLMs. See the full Markdown index or append .md to any documentation URL.
@@ -108,7 +108,7 @@ If you're experiencing issues with environment variables, you can try disabling 
 
 ### Expo Build
 
-Expo Build uses Metro Bundler to build the JavaScript bundle embedded within your app binary, so it will use .env files uploaded with your build job to inline EXPO_PUBLIC_ variables into your code. Expo Build also lets you define environment variables within build profiles in eas.json and in Expo Services. Check out the Expo Build documentation on environment variables and build secrets for more information.
+Expo Build uses Metro Bundler to build the JavaScript bundle embedded within your app binary, so it will use .env files uploaded with your build job to inline EXPO_PUBLIC_ variables into your code. Expo Build also lets you define environment variables within build profiles in eas.json and on your project's Environment variables page in the Expo dashboard. Check out the Expo Build documentation on environment variables and build secrets for more information.
 
 ### Expo Update
 

@@ -1,5 +1,5 @@
 Source: https://docs.fastlane.tools/actions/deliver/
-Fetched: 2026-10-12
+Fetched: 2026-11-30
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 - Docs &raquo;
@@ -479,7 +479,7 @@ A detailed description about how your credentials are handled is available in a 
 
 ### How does this thing even work? Is magic involved? 🎩
 
-Your password will be stored in the macOS keychain, but can also be passed using environment variables. (More information available on CredentialsManager)
+Use an App Store Connect API key, or pass your password in the FASTLANE_PASSWORD environment variable. fastlane stores it in the macOS keychain only when FASTLANE_STORE_PASSWORDS_IN_KEYCHAIN is set. (More information available on CredentialsManager)
 
 Before actually uploading anything to iTunes, deliver will generate a HTML summary of the collected data.
 

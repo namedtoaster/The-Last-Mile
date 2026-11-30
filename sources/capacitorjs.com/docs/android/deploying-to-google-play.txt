@@ -1,5 +1,5 @@
 Source: https://capacitorjs.com/docs/android/deploying-to-google-play
-Fetched: 2026-10-12
+Fetched: 2026-11-30
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 ## Products
@@ -18,7 +18,7 @@ Stencil
 
 Community HubForum
 
-Version: v8On this page
+Version: v9On this page
 
 Because Capacitor apps are normal native apps at the end of the day, the way they are deployed to the Google Play Store is just like any other native Android app.
 

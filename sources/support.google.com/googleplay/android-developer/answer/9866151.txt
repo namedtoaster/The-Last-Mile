@@ -1,5 +1,5 @@
 Source: https://support.google.com/googleplay/android-developer/answer/9866151
-Fetched: 2026-11-23
+Fetched: 2026-11-30
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 # Add preview assets to showcase your app
@@ -209,7 +209,7 @@ To upload screenshots for different device types, under Graphics scroll to your 
 
 - Don't forget to optimize your app quality for large screens by reviewing our app quality checklist.
 
-- Foldables: To showcase your app or game on foldable devices, add screenshots in the "Foldable Screenshots" section on the Main store listing page (Grow users > Store presence > Main store listing), the Custom store listings page (Grow users > Store presence > Custom store listings), or store listing groups:
+- Foldables: To showcase your app or game on foldable devices, add screenshots in the "Foldable Screenshots" section on the Main store listing page (Grow users > Store presence > Main store listing), the Store listings page (Grow users > Store presence > Store listings), or store listing groups:
 
 - Upload between 3 and 8 foldable screenshots (PNG or JPEG, up to 8 MB each, with each side between 960 px and 3,840 px) to show that your app uses the inner and outer screens without stretching or black bars.
 

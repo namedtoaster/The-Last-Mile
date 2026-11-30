@@ -1,5 +1,5 @@
 Source: https://www.revenuecat.com/docs/test-and-launch/sandbox
-Fetched: 2026-10-14
+Fetched: 2026-11-30
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 On this page
@@ -11,6 +11,9 @@ You don't need to make real purchases in order to test your subscriptions. Reven
 - Platform Sandboxes - Apple, Google, and Amazon's sandbox environments for testing real store integrations
 
 Both approaches let you verify your purchase flow works correctly before going to production.
+
+📘Control who gets access from test purchases
+By default, Test Store and platform sandbox purchases grant entitlements and in-app currency to any customer. To limit this to specific App User IDs, or to turn it off, use the Sandbox Testing Access setting.
 
 ## Test Store vs Platform Sandboxes​
 

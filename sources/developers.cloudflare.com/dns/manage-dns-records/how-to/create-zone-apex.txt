@@ -1,10 +1,10 @@
 Source: https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-zone-apex/
-Fetched: 2026-10-12
+Fetched: 2026-11-30
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 When you add a domain to Cloudflare, you may also need to create or review the DNS record on your zone apex. Zone apex refers to the domain (example.com) or subdomain (blog.example.com) that you are adding to Cloudflare.
 
-Usually, the zone apex record makes your domain accessible by visitors. In this case, the necessary record type (A, AAAA, or CNAME) and its content will depend on the provider that hosts your website or application. If you are using Cloudflare Pages, refer to Custom domains. If you are using other providers, look for their guidance on how to connect domains managed on external DNS services.
+Usually, the zone apex record makes your domain accessible by visitors. In this case, the necessary record type (A, AAAA, or CNAME) and its content will depend on the provider that hosts your website or application. If you are using Cloudflare Workers or Pages, refer to Workers Custom Domains or Pages Custom Domains. If you are using other providers, look for their guidance on how to connect domains managed on external DNS services.
 
 ### ANAME or ALIAS
 

@@ -1,5 +1,5 @@
 Source: https://docs.expo.dev/eas/json/
-Fetched: 2026-11-23
+Fetched: 2026-11-30
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 This documentation is available as Markdown for AI agents and LLMs. See the full Markdown index or append .md to any documentation URL.
@@ -490,7 +490,7 @@ ascApiKeyPath
 |
 ascApiKeyIssuerId
 
-| (string) - The Issuer ID of your App Store Connect API Key. The value can include environment variables, such as $ASC_API_KEY_ISSUER_ID, which EAS CLI replaces with values from the environment where it runs.
+| (string) - The Issuer ID of your App Store Connect API Key. The value can include environment variables, such as $ASC_API_KEY_ISSUER_ID, which EAS CLI replaces with values from the environment where it runs. Omit this field for an individual key.
 |
 ascApiKeyId
 
