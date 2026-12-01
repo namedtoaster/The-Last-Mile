@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+- **The plugin moved into `plugin/`, so Anthropic's plugin directory can take it.**
+  The directory refused 0.2.0 on 2026-11-18 by automatic policy check: from an
+  organization that is not Verified it accepts only Markdown, text, JSON, YAML and
+  images, no file starting with `#!`, no `package.json`, and only the `plugin.json`
+  fields it lists. The skills now live in `plugin/skills`, and the marketplace
+  points at `./plugin`; install steps are unchanged. Evals, checks, sync and the
+  workflows stay in the top folder, outside what is submitted.
+- **Scripts and code templates are Markdown now.** The status board
+  (`ship/scripts/board.md`), the keyword check (`store-listing/scripts/keyword-check.md`),
+  the Last Mile checks workflow, and see-it-work's hook, seam, smoke and coverage
+  templates each hold their code in one fenced block. A script is piped straight
+  into Node, with no file written; a template is written to its place in the
+  project. Each does what it did before. The status board no longer reads
+  `NO_COLOR` or `COLORTERM` from the environment; it takes `--no-color` and
+  `--truecolor` instead. The checks workflow passes its results path as an argument.
+- **`plugin.json` drops `supportUrl`, `documentationUrl` and `privacyPolicyUrl`,**
+  fields Claude Code does not read. The links are in `plugin/README.md`.
+- **`sync`: works with the new layout.** `sync/sync.mjs` reads `plugin/skills`, and
+  falls back to `skills/` for older versions. A project with an older copy of
+  `sync.mjs` sees it stop with "no such file"; the sync skill now replaces the copy
+  and runs it again.
+- `scripts/validate.mjs` checks the plugin folder against the directory's rules (file
+  types, `#!`, banned names, `plugin.json` fields) and that every template a skill
+  names exists.
+
 ## 0.2.0 (unreleased)
 
 - **`see-it-work`: lock a shared emulator with `flock -o`.** Sessions that take turns

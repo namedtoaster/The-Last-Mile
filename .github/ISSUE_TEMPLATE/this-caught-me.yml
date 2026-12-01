@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks. Each field matches a line of a trap in `skills/ship/references/traps.md`,
+        Thanks. Each field matches a line of a trap in `plugin/skills/ship/references/traps.md`,
         so this can become an entry with little rewriting. Leave out your app's name,
         screens, users and keys. Rough answers are fine.
   - type: dropdown

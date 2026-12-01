@@ -99,8 +99,7 @@ function runFixture(name, runDir) {
     cpSync(join(EVALS, 'fixtures', name), app, { recursive: true });
   }
   mkdirSync(plugin);
-  cpSync(join(ROOT, '.claude-plugin'), join(plugin, '.claude-plugin'), { recursive: true });
-  cpSync(join(ROOT, 'skills'), join(plugin, 'skills'), { recursive: true });
+  cpSync(join(ROOT, 'plugin'), plugin, { recursive: true });
   if (!real) {
     execFileSync('git', ['init', '-q'], { cwd: app });
     execFileSync('git', ['add', '-A'], { cwd: app });
@@ -231,7 +230,7 @@ if (rescore) {
   const runDir = join(RESULTS, stamp);
   mkdirSync(runDir, { recursive: true });
   const commit = git('rev-parse', '--short', 'HEAD');
-  const dirty = git('status', '--porcelain', '--', 'skills').length > 0;
+  const dirty = git('status', '--porcelain', '--', 'plugin/skills').length > 0;
 
   const rows = [];
   for (const fixture of chosen) {

@@ -67,8 +67,8 @@ Open a Claude Code session in your project (phone, web or desktop) and paste:
    Settings > Actions > General > "Allow GitHub Actions to create and approve pull
    requests". It opens a pull request each morning the skills changed. You can also
    run it from the Actions tab, including in the GitHub mobile app.
-5. If your linter lints everything (`eslint .`), ignore `.claude/`. The see-it-work
-   templates are TypeScript meant to be copied into your app, not run where they sit.
+5. If your linter lints everything (`eslint .`), ignore `.claude/`. Older copies
+   held TypeScript templates; since 0.3.0 every template is Markdown.
 
 The script only writes inside `.claude/`. It never commits or pushes. It will not
 overwrite a skill it did not put there; it warns instead.
@@ -77,6 +77,14 @@ overwrite a skill it did not put there; it warns instead.
 
 Type `/sync` in any session of the project. It runs the script, commits only the
 skill files and pushes. New or changed skills load in the next session.
+
+### Upgrading to 0.3.0
+
+Version 0.3.0 moved the skills from `skills/` to `plugin/skills/` in this repo, so a
+copy of `sync.mjs` from before then stops with "no such file or directory" for the
+source's `skills` folder, and the daily workflow fails the same way. Nothing is
+deleted. Copy `sync/sync.mjs` from this repo over `.claude/last-mile/sync.mjs` once
+(`/sync` does it for you) and it works again, with either layout.
 
 ## Improving a skill
 

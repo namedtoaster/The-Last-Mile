@@ -3,7 +3,7 @@
  * Saves a plain text copy of every official page the ship references cite, so any
  * session can read the rules even when its own network blocks the store's site.
  *
- *   - collects every link in skills/ship/references/*.md (anchors dropped, deduplicated)
+ *   - collects every link in plugin/skills/ship/references/*.md (anchors dropped, deduplicated)
  *   - fetches each page, keeps the main article as plain text
  *   - writes sources/<host>/<path>.txt only when the text changed
  *   - writes sources/index.json: for each URL, its file, when it was last fetched,
@@ -21,7 +21,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const REFS = join(ROOT, 'skills', 'ship', 'references');
+const REFS = join(ROOT, 'plugin', 'skills', 'ship', 'references');
 const OUT = process.env.SNAPSHOT_DIR ?? join(ROOT, 'sources');
 const INDEX = join(OUT, 'index.json');
 const today = new Date().toISOString().slice(0, 10);

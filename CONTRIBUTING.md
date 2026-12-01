@@ -21,7 +21,7 @@ All changes reach `main` through a pull request. The maintainer's own pull reque
 
 ## Adding a trap
 
-Add it to `skills/ship/references/traps.md` under the right heading, in this shape:
+Add it to `plugin/skills/ship/references/traps.md` under the right heading, in this shape:
 
 ```
 ### <What the trap is, in plain words>
@@ -41,7 +41,7 @@ Add it to `skills/ship/references/traps.md` under the right heading, in this sha
 
 ## Writing a skill
 
-- One folder under `skills/` with a `SKILL.md`, following the [Agent Skills format](https://agentskills.io).
+- One folder under `plugin/skills/` with a `SKILL.md`, following the [Agent Skills format](https://agentskills.io).
 - Frontmatter needs `name` and a `description` that starts with what the skill does, then when to use it.
 - Keep `SKILL.md` under 500 lines. Put long reference material in a `references/` folder the skill points to.
 - Write for someone who will act on it: concrete steps, a clear finish.
@@ -92,13 +92,24 @@ date, exactly as if nobody had written it down before.
 
 ## Scripts
 
-Skills may include scripts that run on a user's machine. Keep them few and small,
-explain what they do at the top, and expect every line to be read in review.
+The plugin is the `plugin/` folder, and Anthropic's plugin directory accepts only
+Markdown, text, JSON, YAML and images there from an organization that is not
+Verified: no `.mjs`, `.ts` or `.sh` files, nothing starting with `#!`, no
+`package.json`. So a script or code template a skill needs is a Markdown file
+holding the code in one fenced block. For a script, the skill pipes the block
+straight into Node (see `ship/references/board.md`, "Showing it"), so no file is
+written; for a template, the skill tells the agent to write the block to its place
+in the user's project. A script never reads keys or settings from the user's
+environment; take them as arguments. Keep scripts few and small, explain what they
+do at the top, and expect every line to be read in review.
+
+Repo tooling (evals, `scripts/`, `sync/`, workflows) stays outside `plugin/` and can
+be any type.
 
 ## Checks
 
 Pull requests run `node scripts/validate.mjs`, which checks skill frontmatter, trap
-entries and style. Run it locally before opening a pull request.
+entries, style, and that the plugin folder holds only what the directory accepts. Run it locally before opening a pull request.
 
 If you change the ship skill or its references, run the evals before and after
 (`node evals/run.mjs`) and put both scores in the pull request. See

@@ -34,7 +34,11 @@ Then, in your app's folder:
 /ship
 ```
 
-![Version](https://img.shields.io/badge/version-0.2.0-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Stage](https://img.shields.io/badge/status-early-orange)
+The plugin itself is the [`plugin/`](plugin/) folder: skills, plus the scripts and
+code templates they use, held as Markdown. Everything else here (evals, checks,
+sync) is for working on it.
+
+![Version](https://img.shields.io/badge/version-0.3.0-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Stage](https://img.shields.io/badge/status-early-orange)
 
 ## What `/ship` does
 

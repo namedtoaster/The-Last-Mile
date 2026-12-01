@@ -6,6 +6,12 @@
   for one (decided 2026-10-12). Run `node scripts/validate.mjs` before every push.
   Outside contributors still use pull requests, per `CONTRIBUTING.md`.
 - No long dashes (em or en) anywhere. Plain words.
+- **The plugin is the `plugin/` folder** (decided 2026-12-01, after Anthropic's plugin
+  directory refused 0.2.0). Only Markdown, text, JSON, YAML and images go in it: a
+  script or code template is a Markdown file with one fenced block that the skill
+  pipes into Node or writes into the user's project. No `#!` files, no env reads,
+  no `plugin.json` fields outside the directory's list. `validate.mjs` enforces it.
+  The folder to submit to the directory is `plugin`.
 
 ## Gotchas
 
