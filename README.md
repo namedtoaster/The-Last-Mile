@@ -38,7 +38,7 @@ The plugin itself is the [`plugin/`](plugin/) folder: skills, plus the scripts a
 code templates they use, held as Markdown. Everything else here (evals, checks,
 sync) is for working on it.
 
-![Version](https://img.shields.io/badge/version-0.3.0-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Stage](https://img.shields.io/badge/status-early-orange)
+![Version](https://img.shields.io/badge/version-0.4.0-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Stage](https://img.shields.io/badge/status-early-orange)
 
 ## What `/ship` does
 
@@ -147,6 +147,7 @@ written for any stack; see-it-work is still Expo first.
 | reference-hunt | Finds how real apps solve a screen and saves a reference card |
 | store-listing | Writes the store listing from evidence: keywords a small app can win, one lane for the name and subtitle, three screenshot captions, and a dated record to measure changes against |
 | screen-atlas | Captures every screen in your app and lays them out as the flows people walk, so you can see the whole thing at once |
+| screen-history | Keeps every version of what your app looks like, on your own machine: each release and each change on main, with before and after side by side and a plain note for every real change. Android flows are recorded tap by tap; iPhone is captured screen by screen |
 | feature-demo | Builds a tap-through demo of a feature in the app's own colours, so you can see it and argue with it before it ships |
 | connect-tools | Connects Claude to the services your app uses (RevenueCat, PostHog, Sentry, Expo and more) through their official MCP servers, from a checked list |
 | research | Answers a question from official sources and files it where it will be read again |

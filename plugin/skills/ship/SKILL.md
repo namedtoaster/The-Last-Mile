@@ -291,6 +291,10 @@ A release build is not the development build. Some code only fails here.
   and tick items with evidence. The see-it-work skill can smoke test every screen.
 - If crash reporting is installed, confirm a deliberate test error from this build
   arrives.
+- If the project keeps a screen history, record this release in it once the
+  build passes (the screen-history skill, step 3, `--kind release`), on each
+  platform that can be captured here, and write its change notes. Say which
+  platform was not captured and why.
 
 ## 5. Store listing
 

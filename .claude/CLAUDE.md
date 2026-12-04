@@ -29,3 +29,9 @@
   that process ran outside this WSL2 Linux filesystem (Windows side or another host).
   To settle it, check where the merging process runs. Rule: a handoff names the
   machine and shell the command must run in, not only the command.
+- **2026-12-04: the evals "ran" in 0 seconds with every fixture "no ship-findings.json
+  written".** Cause, measured: `claude` was not on the session shell's PATH (it lives in
+  `~/.local/bin`), so `spawnSync('claude')` failed and run.mjs scored nothing. It still
+  appended ten empty lines to `evals/results/history.jsonl`. Rule: run the evals with
+  `PATH=$HOME/.local/bin:$PATH node evals/run.mjs`, and if a run takes 0 seconds per
+  fixture, revert history.jsonl before committing.

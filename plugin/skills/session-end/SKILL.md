@@ -38,6 +38,14 @@ available device can satisfy. For a web only project, the release is the deploy:
 word each item so it is checked on the live site once the change is deployed.
 Skip this step if nothing user facing changed.
 
+**Screen history.** If the project keeps one (a `screen-history/config.mjs`, or
+the path the rules file names), run the screen-history skill's `status` command.
+A visual change is not finished until it is in the history: if it says BEHIND
+(screen code changed since the newest recorded version) or OPEN (a difference
+with no note), record the version and write the notes now when a device for it
+is available, and otherwise put it in the summary table and `CURRENT_WORK.md` as
+unfinished, with the command that clears it.
+
 ## 3. Gotchas and decisions
 
 If something this session cost real time (it took more than one attempt to

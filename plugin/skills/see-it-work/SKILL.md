@@ -114,6 +114,10 @@ Finish with what was proved and how, in a few lines:
   flow, other OS version). Add each item to the release checklist's **Pending**
   block with steps and the expected result, so a person checks it on a device.
 
+If the project keeps a screen history, a visible change is not finished until
+it is recorded there. The screenshots here prove one change; once it is on main,
+the screen-history skill records the version and its note.
+
 A red result is information, not a verdict. Before calling a screen broken,
 seed it and look at it: a red smoke run is often a slow cold start, not a broken
 screen.

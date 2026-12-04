@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.4.0 (unreleased)
+
+- **New skill: `screen-history`, git for what the app looks like.** Keeps every
+  release, and main after any merge that changes a screen, in a static site in a
+  folder outside the repo (nothing hosted). Flows, every screen, and a Changes
+  view with before and after side by side, the differing areas boxed and the
+  status bar left out, against the previous version or the previous release. A
+  difference is badged only when a one line note says what changed; noise is
+  marked with its reason; anything unexplained is listed as not reviewed and
+  never badged. The comparison tolerates content that only scrolled a few pixels,
+  which on the author's app took one list screen from 27% different to 0.1%. Android flows are recorded tap by tap with the tapped element
+  ringed; iPhone is captured screen by screen and the page says which is which.
+  Built from the screen library in the author's own app and made app agnostic:
+  two scripts held in Markdown (`screen-history/scripts/history.md`, which reads
+  and writes PNGs with Node's zlib and writes the page itself, so no packages and
+  no viewer files ship; and `walk-android.md`), plus templates for the config,
+  the walks file and a post merge reminder hook. Research behind it:
+  `docs/research/screen-history.md`.
+- **`session-end`, `ship`, `see-it-work`: a visual change is not finished until it
+  is in the screen history.** When a project keeps one, session-end runs its
+  status check and carries BEHIND or OPEN into the handoff, ship records each
+  release, and see-it-work says its screenshots do not replace the history.
+  `screen-atlas` points at the new skill.
+
 ## 0.3.0 (unreleased)
 
 - **The plugin moved into `plugin/`, so Anthropic's plugin directory can take it.**

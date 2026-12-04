@@ -19,6 +19,10 @@ are real captures. The ORDER is written by hand from the navigation calls. Those
 are different claims and the page must say so on its face. Never describe a hand
 written sequence as a recorded journey.
 
+**One snapshot, or every version?** This builds one catalogue, now. To keep
+every release and see what changed between them, use the screen-history skill:
+it uses the same seam and these same capture traps.
+
 ## 1. Check the app has the seam, or stop here
 
 This needs two things, and most apps have neither:
