@@ -8,8 +8,8 @@
  *   - reads .claude/last-mile/config.json: the source repo, the branch, and
  *     keepLocal, the skills this project keeps its own version of
  *   - clones the source repo into a temporary folder (or uses the path you pass)
- *   - for each skill in the source's plugin/skills/ folder (skills/ in versions
- *     before 0.3.0), replaces .claude/skills/<name>
+ *   - for each skill in the source's plugin/skills/ and tools/skills/ folders
+ *     (skills/ in versions before 0.3.0), replaces .claude/skills/<name>
  *     with a fresh copy, except skills in keepLocal
  *   - never overwrites a skill this script did not put there; it warns instead
  *   - removes skills it synced before that the source no longer has
@@ -47,9 +47,19 @@ if (!source) {
 }
 
 try {
-  // The skills live in plugin/skills since 0.3.0, and in skills/ before that.
-  const skillsPath = existsSync(join(source, 'plugin', 'skills')) ? join('plugin', 'skills') : 'skills';
-  const upstream = readdirSync(join(source, skillsPath)).filter((name) => existsSync(join(source, skillsPath, name, 'SKILL.md')));
+  // The skills live in plugin/skills since 0.3.0, and in skills/ before that. Since
+  // 0.6.0 the Tools add-on's skills (the ones that run scripts) live in tools/skills,
+  // and a synced project gets both.
+  const skillsPaths = existsSync(join(source, 'plugin', 'skills'))
+    ? [join('plugin', 'skills'), join('tools', 'skills')].filter((p) => existsSync(join(source, p)))
+    : ['skills'];
+  const from = new Map();
+  for (const path of skillsPaths) {
+    for (const name of readdirSync(join(source, path))) {
+      if (existsSync(join(source, path, name, 'SKILL.md')) && !from.has(name)) from.set(name, path);
+    }
+  }
+  const upstream = [...from.keys()];
   const synced = [];
   const report = [];
 
@@ -64,7 +74,7 @@ try {
       continue;
     }
     rmSync(target, { recursive: true, force: true });
-    cpSync(join(source, skillsPath, name), target, { recursive: true });
+    cpSync(join(source, from.get(name), name), target, { recursive: true });
     synced.push(name);
     report.push(`synced      ${name}`);
   }
@@ -75,7 +85,7 @@ try {
     report.push(`removed     ${name} (no longer in the source)`);
   }
 
-  const commit = execFileSync('git', ['-C', source, 'log', '-1', '--format=%H', '--', skillsPath], { encoding: 'utf8' }).trim();
+  const commit = execFileSync('git', ['-C', source, 'log', '-1', '--format=%H', '--', ...skillsPaths], { encoding: 'utf8' }).trim();
   const manifest = {
     note: 'Written by sync.mjs. Skills listed here are copies from the source repo: edit them there, not here, or the next sync overwrites the change.',
     source: config.source,

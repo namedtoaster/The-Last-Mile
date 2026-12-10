@@ -92,24 +92,33 @@ date, exactly as if nobody had written it down before.
 
 ## Scripts
 
-The plugin is the `plugin/` folder, and Anthropic's plugin directory accepts only
-Markdown, text, JSON, YAML and images there from an organization that is not
-Verified: no `.mjs`, `.ts` or `.sh` files, nothing starting with `#!`, no
-`package.json`. So a script or code template a skill needs is a Markdown file
-holding the code in one fenced block. For a script, the skill pipes the block
-straight into Node (see `ship/references/board.md`, "Showing it"), so no file is
-written; for a template, the skill tells the agent to write the block to its place
-in the user's project. A script never reads keys or settings from the user's
+There are two plugins. `plugin/` (The Last Mile) is what Anthropic's plugin
+directory gets, and from an organization that is not Verified the directory takes
+skills only: Markdown, text, JSON and images, no file the plugin's text names in a
+shell or interpreter command, no code outside a fenced block (a `.yaml` flow counts
+as code), and under 500 KiB of files other than images. So a skill in `plugin/`
+never runs a script of its own. It does the job with the project's own tools or a
+public page, and it may hold a code template: a Markdown file with the code in one
+fenced block that the agent writes into the user's project, where it becomes the
+project's code.
+
+A feature that needs a script goes in `tools/` (The Last Mile Tools, installed from
+GitHub, which installs `plugin/` as a dependency): a skill there holds the script as
+a Markdown file with one fenced block and pipes it straight into Node (see
+`tools/skills/ship-board/SKILL.md`, "Showing it"), so no file is written. A skill in
+`plugin/` may say a step needs the Tools add-on, by the add-on skill's name, but
+never runs a `tools/` file. A script never reads keys or settings from the user's
 environment; take them as arguments. Keep scripts few and small, explain what they
 do at the top, and expect every line to be read in review.
 
-Repo tooling (evals, `scripts/`, `sync/`, workflows) stays outside `plugin/` and can
-be any type.
+Repo tooling (evals, `scripts/`, `sync/`, workflows) stays outside `plugin/` and
+`tools/` and can be any type.
 
 ## Checks
 
 Pull requests run `node scripts/validate.mjs`, which checks skill frontmatter, trap
-entries, style, and that the plugin folder holds only what the directory accepts. Run it locally before opening a pull request.
+entries, style, and that the plugin folder holds only what the directory accepts
+(no scripts, nothing it names in a command, under the size budget). Run it locally before opening a pull request.
 
 If you change the ship skill or its references, run the evals before and after
 (`node evals/run.mjs`) and put both scores in the pull request. See

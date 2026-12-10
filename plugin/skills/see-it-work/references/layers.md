@@ -118,7 +118,14 @@ one platform". One shallow case per screen catches most of that.
 - Assert on that testID, never on copy. Copy changes; an anchor only disappears
   when the screen stops rendering. Flows that asserted on old copy have sat dead
   for months with nothing saying so.
-- One parameterised flow (`templates/smoke/_screen.yaml`) waits for the anchor.
+- One parameterised flow, `e2e/smoke/_screen.yaml`, is reused for every screen.
+  Write it with `appId: ${APP_ID}` and these steps, in order: `launchApp` with
+  `stopApp: false` (the runner has already stopped the app and fired the seed link,
+  and a restart would lose the seeded screen); an optional `tapOn` for "OK" and one
+  for "Allow" (`optional: true`, for system dialogs that may sit on top); then
+  `extendedWaitUntil` with `visible: { id: "${SCREEN_ID}" }` and `timeout: 90000`,
+  because a development build's cold start can take over 30 seconds and the wait
+  ends as soon as the anchor appears. No taps beyond that: journeys do that.
   A manifest (`e2e/smoke/manifest.mjs`, from `templates/smoke/manifest.md`) lists
   every case.
 - The coverage check (`scripts/check-e2e-coverage.mjs`, from
@@ -199,4 +206,10 @@ share from another app) and asserts where it lands.
 - Mark system dialogs as `optional: true` so a flow works on first launch and
   after.
 
-See `templates/journey.yaml`.
+Write each journey to `e2e/flows/<journey>.yaml` with `appId: ${APP_ID}`, in this
+order: `launchApp` with `stopApp: true`; `waitForAnimationToEnd` so the cold start
+settles; optional `tapOn`s for system dialogs; `extendedWaitUntil` the start
+screen's anchor is visible (timeout 90000); the action under test with `tapOn` by
+id and `inputText`, from the real entry point; `extendedWaitUntil` the destination's
+anchor (timeout 15000); then `assertVisible` for the words that matter there. Run
+it with `maestro --device <udid> test -e APP_ID=<bundle id> e2e/flows/<journey>.yaml`.

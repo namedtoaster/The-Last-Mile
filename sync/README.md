@@ -86,6 +86,15 @@ source's `skills` folder, and the daily workflow fails the same way. Nothing is
 deleted. Copy `sync/sync.mjs` from this repo over `.claude/last-mile/sync.mjs` once
 (`/sync` does it for you) and it works again, with either layout.
 
+### Upgrading to 0.6.0
+
+Version 0.6.0 moved the two skills that run scripts, `screen-history` and the new
+`ship-board`, into the Tools add-on's `tools/skills/` folder. A copy of `sync.mjs`
+from before then only reads `plugin/skills/`, so it removes `screen-history` from
+your project and never brings `ship-board`. Copy `sync/sync.mjs` from this repo over
+`.claude/last-mile/sync.mjs` once (`/sync` does it for you) and sync again: the new
+copy reads both folders.
+
 ## Improving a skill
 
 When a skill gets something wrong, say so in that session and use

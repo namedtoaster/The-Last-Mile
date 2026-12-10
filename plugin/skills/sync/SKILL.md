@@ -23,6 +23,9 @@ yourself; the user is often on a phone and runs nothing by hand.
    for the source's `skills` folder, the project has a copy of `sync.mjs` from before
    the skills moved to `plugin/skills` (version 0.3.0): fetch `sync/sync.mjs` again
    as in step 1, replace the old copy, commit it with the sync, and run it again.
+   The same fix applies when it reports `removed screen-history` or never syncs
+   `ship-board`: that copy is from before 0.6.0, when those two moved to the Tools
+   add-on's `tools/skills` folder, which only the newer `sync.mjs` copies.
 3. **Commit only what the sync changed:** `.claude/skills` and
    `.claude/last-mile/synced.json`. Never sweep in other work in progress. If nothing
    changed, say it is already current and stop.

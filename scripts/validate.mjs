@@ -10,8 +10,15 @@
  *   - the plugin folder (plugin/, the folder submitted to Anthropic's plugin
  *     directory) holds only the file types the directory accepts from an
  *     organization that is not Verified, and plugin.json only fields it allows
- *   - every templates/, scripts/ or references/ file a skill names exists, and every
- *     script held in Markdown has exactly one fenced block to write out
+ *   - the plugin folder holds no runnable script (no scripts/ folder, no line that
+ *     names one of its own files in a shell or interpreter command, no code file
+ *     outside a fenced block) and keeps its non-image files under 450 KiB, a margin
+ *     under the directory's 500 KiB limit
+ *   - the Tools add-on (tools/, installed from GitHub only) passes the same skill
+ *     checks; its scripts live there
+ *   - every templates/, scripts/ or references/ file a skill names exists (a
+ *     plugin/ skill may name only plugin/ files), and every script held in
+ *     Markdown has exactly one fenced block to write out
  *   - no long dashes (em or en) in any Markdown file git does not ignore
  *
  * Run: node scripts/validate.mjs
@@ -51,26 +58,36 @@ function repoFiles() {
 
 // Skills
 const PLUGIN = join(ROOT, 'plugin');
+const TOOLS = join(ROOT, 'tools');
 const skillsDir = join(PLUGIN, 'skills');
-for (const skill of readdirSync(skillsDir)) {
-  const file = join(skillsDir, skill, 'SKILL.md');
+const toolsSkillsDir = join(TOOLS, 'skills');
+const skillEntries = [skillsDir, toolsSkillsDir]
+  .filter((d) => existsSync(d))
+  .flatMap((d) => readdirSync(d).map((skill) => [d, skill]));
+const skillNames = skillEntries.map(([, skill]) => skill);
+for (const name of new Set(skillNames)) {
+  if (skillNames.filter((n) => n === name).length > 1) errors.push(`skill "${name}" is in both plugin/ and tools/; keep one`);
+}
+for (const [dir, skill] of skillEntries) {
+  const shownDir = relative(ROOT, dir);
+  const file = join(dir, skill, 'SKILL.md');
   if (!existsSync(file)) {
-    errors.push(`plugin/skills/${skill}: missing SKILL.md`);
+    errors.push(`${shownDir}/${skill}: missing SKILL.md`);
     continue;
   }
   const text = readFileSync(file, 'utf8');
   const front = text.match(/^---\n([\s\S]*?)\n---\n/);
   if (!front) {
-    errors.push(`plugin/skills/${skill}/SKILL.md: missing frontmatter`);
+    errors.push(`${shownDir}/${skill}/SKILL.md: missing frontmatter`);
     continue;
   }
   const name = front[1].match(/^name:\s*(.+)$/m)?.[1]?.trim();
   const description = front[1].match(/^description:\s*(.+)$/m)?.[1]?.trim();
-  if (name !== skill) errors.push(`plugin/skills/${skill}/SKILL.md: name "${name}" should be "${skill}"`);
-  if (!description) errors.push(`plugin/skills/${skill}/SKILL.md: missing description`);
-  else if (description.length > 1536) errors.push(`plugin/skills/${skill}/SKILL.md: description over 1536 characters`);
+  if (name !== skill) errors.push(`${shownDir}/${skill}/SKILL.md: name "${name}" should be "${skill}"`);
+  if (!description) errors.push(`${shownDir}/${skill}/SKILL.md: missing description`);
+  else if (description.length > 1536) errors.push(`${shownDir}/${skill}/SKILL.md: description over 1536 characters`);
   const lines = text.split('\n').length;
-  if (lines > 500) errors.push(`plugin/skills/${skill}/SKILL.md: ${lines} lines, keep it under 500`);
+  if (lines > 500) errors.push(`${shownDir}/${skill}/SKILL.md: ${lines} lines, keep it under 500`);
 }
 
 // Traps
@@ -95,7 +112,7 @@ if (existsSync(trapsFile)) {
 }
 
 // JSON
-for (const file of ['plugin/.claude-plugin/plugin.json', '.claude-plugin/marketplace.json']) {
+for (const file of ['plugin/.claude-plugin/plugin.json', 'tools/.claude-plugin/plugin.json', '.claude-plugin/marketplace.json']) {
   try {
     JSON.parse(readFileSync(join(ROOT, file), 'utf8'));
   } catch (e) {
@@ -139,6 +156,41 @@ for (const file of pluginFiles) {
     errors.push(`${shown}: not UTF-8`);
   }
 }
+// Restricted files, as the directory worded them on 2026-12-10: no file the plugin's
+// text names in a shell or interpreter command, no file with lines of code outside
+// a fenced block, and files other than images under 500 KiB together. The plugin
+// folder is skills only; scripts go in tools/ (the GitHub only add-on).
+const COMMAND = /(^|[\s`'"(|;&$])(node|nodejs|python3?|bash|sh|zsh|awk|gawk|sed|npx|bunx?|deno|ruby|perl|maestro|source|chmod|osascript|pwsh)\b|\bnode --input-type/;
+const pluginTextFiles = pluginFiles.filter((f) => !IMAGE_EXT.test(f));
+const ownNames = new Set(pluginTextFiles.map((f) => f.split('/').pop()).filter((n) => !['LICENSE', 'README.md', 'SKILL.md'].includes(n)));
+let nonImageBytes = 0;
+for (const file of pluginTextFiles) {
+  const rel = relative(PLUGIN, file);
+  const shown = `plugin/${rel}`;
+  nonImageBytes += statSync(file).size;
+  if (/(^|\/)scripts\//.test(rel)) errors.push(`${shown}: a scripts/ folder in the plugin; scripts belong in tools/`);
+  if (/\.(ya?ml|json)$/i.test(rel) && rel !== '.claude-plugin/plugin.json') errors.push(`${shown}: a YAML or JSON file outside a fenced block counts as code; describe it in a skill, or move it to tools/`);
+  if (!rel.endsWith('.md')) continue;
+  // A command is written in a fenced block or an inline code span: check those.
+  let fenced = false;
+  readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+    if (/^\s*(```|~~~)/.test(line)) {
+      fenced = !fenced;
+      return;
+    }
+    const spans = fenced ? [line] : [...line.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
+    for (const span of spans) {
+      if (!COMMAND.test(span)) continue;
+      const named = [...ownNames].find((n) => span.includes(n));
+      if (named || /this skill's folder|CLAUDE_PLUGIN_ROOT|plugin\/skills\//.test(span)) {
+        errors.push(`${shown}:${i + 1}: names a file of the plugin (${named ?? 'by its folder'}) in a command; the directory refuses that`);
+      }
+    }
+  });
+}
+const BUDGET = 450 * 1024;
+if (nonImageBytes > BUDGET) errors.push(`plugin/: files other than images total ${nonImageBytes} bytes, over the 450 KiB budget (the directory refuses over 500 KiB)`);
+
 try {
   const manifest = JSON.parse(readFileSync(join(PLUGIN, '.claude-plugin/plugin.json'), 'utf8'));
   for (const key of Object.keys(manifest)) {
@@ -149,13 +201,20 @@ try {
 }
 
 // Paths a skill names, and the scripts held in Markdown
-const skillFolders = readdirSync(skillsDir).filter((d) => existsSync(join(skillsDir, d, 'SKILL.md')));
-for (const file of pluginFiles.filter((f) => f.startsWith(skillsDir + '/') && f.endsWith('.md'))) {
-  const skill = relative(skillsDir, file).split('/')[0];
+const foldersIn = (dir) => (existsSync(dir) ? readdirSync(dir).filter((d) => existsSync(join(dir, d, 'SKILL.md'))).map((d) => join(dir, d)) : []);
+const pluginSkillFolders = foldersIn(skillsDir);
+const allSkillFolders = [...pluginSkillFolders, ...foldersIn(toolsSkillsDir)];
+const toolsFiles = repoFiles().filter((f) => f.startsWith(TOOLS + '/'));
+for (const file of [...pluginFiles, ...toolsFiles].filter((f) => (f.startsWith(skillsDir + '/') || f.startsWith(toolsSkillsDir + '/')) && f.endsWith('.md'))) {
+  const inPlugin = file.startsWith(skillsDir + '/');
+  const base = inPlugin ? skillsDir : toolsSkillsDir;
+  const skill = relative(base, file).split('/')[0];
+  // A plugin/ skill can only count on plugin/ files; a tools/ skill also has plugin/, its dependency.
+  const reachable = inPlugin ? pluginSkillFolders : allSkillFolders;
   const text = readFileSync(file, 'utf8');
   for (const [, path] of text.matchAll(/`((?:templates|scripts|references)\/[\w.\/-]+\.(?:md|ya?ml|json))`/g)) {
-    if (!existsSync(join(skillsDir, skill, path)) && !skillFolders.some((d) => existsSync(join(skillsDir, d, path)))) {
-      errors.push(`${relative(ROOT, file)}: names \`${path}\`, which no skill folder has`);
+    if (!existsSync(join(base, skill, path)) && !reachable.some((d) => existsSync(join(d, path)))) {
+      errors.push(`${relative(ROOT, file)}: names \`${path}\`, which no skill folder it can reach has`);
     }
   }
   if (/\/scripts\/[^/]+\.md$/.test(file)) {

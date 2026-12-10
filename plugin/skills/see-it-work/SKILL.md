@@ -116,7 +116,8 @@ Finish with what was proved and how, in a few lines:
 
 If the project keeps a screen history, a visible change is not finished until
 it is recorded there. The screenshots here prove one change; once it is on main,
-the screen-history skill records the version and its note.
+the screen-history skill (The Last Mile Tools) records the version and its note.
+If that skill is not installed here, say the history still needs the version.
 
 A red result is information, not a verdict. Before calling a screen broken,
 seed it and look at it: a red smoke run is often a slow cold start, not a broken
@@ -128,7 +129,8 @@ Copy in only what the project needs, in this order. The code templates are Markd
 files in this skill's `templates/` folder: each says where its file goes in the
 project, and holds the code in one fenced block. Write that block out to the path it
 names, exactly as it is (the fence lines themselves are not part of the file). The
-`.yaml` templates are copied as they are.
+Maestro flows have no template: write them from `references/layers.md`, which says
+what each one does.
 
 1. **Component tests** with React Native Testing Library, if not already there.
 2. **The test after edit hook:** `templates/ui-test-hook.md` becomes
@@ -138,11 +140,13 @@ names, exactly as it is (the fence lines themselves are not part of the file). T
 3. **The test seam:** `templates/e2eEnabled.md`, `templates/testSeed.md` and the
    handler in `templates/native-intent.md`. Replace `<your-scheme>` with the app's
    URL scheme and fill in the seeding for your own stores.
-4. **The smoke tier:** `templates/smoke/_screen.yaml`,
-   `templates/smoke/manifest.md` and `templates/check-e2e-coverage.md`. Add the
-   coverage check to the project's check command.
-5. **Journeys:** start from `templates/journey.yaml` for the two or three paths
-   that matter most (onboarding, the core action, the paywall).
+4. **The smoke tier:** the one smoke flow (`e2e/smoke/_screen.yaml`, written as
+   `references/layers.md` section 3 says), `templates/smoke/manifest.md` and
+   `templates/check-e2e-coverage.md`. Add the coverage check to the project's check
+   command.
+5. **Journeys:** one flow each for the two or three paths that matter most
+   (onboarding, the core action, the paywall), written as `references/layers.md`
+   section 6 says.
 
 Steps 4 and 5 use Maestro because that is what these templates were proven with.
 Expo has its own route for the same layer: e2e by TesterArmy, run locally and then

@@ -19,7 +19,7 @@ Lefthook), add the two command lines to it instead of replacing it.
 # Only on the main branch, where versions are recorded from.
 branch=$(git rev-parse --abbrev-ref HEAD)
 [ "$branch" = "main" ] || exit 0
-script="/path/to/the-last-mile/plugin/skills/screen-history/scripts/history.md"
+script="/path/to/the-last-mile/tools/skills/screen-history/scripts/history.md"
 if [ ! -f "$script" ]; then
   # A plugin update can move its folder. Say so rather than go quiet.
   echo "screen history: no script at $script (the plugin moved?). Run the screen-history skill to fix this hook."

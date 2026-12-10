@@ -4,7 +4,7 @@ The Last Mile collects nothing. It has no server, no analytics and no account.
 
 The skills run inside your own AI agent, on your machine or in your own cloud session,
 with that agent's permissions. What they read and change stays in your project,
-with one exception: **screen-history** keeps its screenshots in a folder you choose
+with one exception: **screen-history** (in the Tools add-on) keeps its screenshots in a folder you choose
 outside the project (by default in your home folder), because they grow with every
 version. That folder stays on your machine; nothing is uploaded.
 

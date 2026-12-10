@@ -42,8 +42,8 @@ never seen The Last Mile.
 ## The status board
 
 Keep `store/status.json`, one row per thing between the app and the stores, and show
-it with the board script (`scripts/board.md`, run as `references/board.md` says): an animated page that works on a phone, and a board in
-the terminal. Give every row the user must act on a link straight to where it gets
+it as `references/board.md` says: the pages checked, then a table in the reply (plus an
+animated page when The Last Mile Tools' ship-board skill is installed). Give every row the user must act on a link straight to where it gets
 done. `references/board.md` has the format, the rows, the links, and when to show it.
 Pages the session's network blocks are checked from GitHub by a small workflow
 (`templates/last-mile-checks.md`); install it in GitHub projects, as `references/board.md` says.
@@ -56,9 +56,9 @@ text summary alone:
 
 1. Create `store/status.json` if it does not exist (step 0's checks fill it), else
    refresh its rows from what can be checked now.
-2. Run the board script on it (`references/board.md`, "Showing it").
-3. Hand the user the page as `references/board.md` says (an artifact, or the file
-   rendered in the app), then give its gist in two lines.
+2. Show it as `references/board.md`, "Showing it", says: check the pages, show the
+   table, and hand over the page too when the ship-board skill is installed. Then
+   give its gist in two lines.
 4. Commit and push `store/status.json` the way the project's rules say, and stop.
 
 **`/ship sweep`, or the user asking to check the app without releasing it,** means
@@ -291,10 +291,11 @@ A release build is not the development build. Some code only fails here.
   and tick items with evidence. The see-it-work skill can smoke test every screen.
 - If crash reporting is installed, confirm a deliberate test error from this build
   arrives.
-- If the project keeps a screen history, record this release in it once the
-  build passes (the screen-history skill, step 3, `--kind release`), on each
-  platform that can be captured here, and write its change notes. Say which
-  platform was not captured and why.
+- If the project keeps a screen history and the screen-history skill is installed
+  (The Last Mile Tools), record this release in it once the build passes (that
+  skill, step 3, `--kind release`), on each platform that can be captured here, and
+  write its change notes. Say which platform was not captured and why. If the
+  project keeps one but the skill is not installed, say so in one line.
 
 ## 5. Store listing
 

@@ -94,17 +94,16 @@ the whole store, not zero. Paid tools rescale the same number to 0 to 100; it is
 more precise. The screens move; if they differ, say so and ask the user to read the
 dots off their own screen.
 
-**Who owns it.** The keyword check is held in `scripts/keyword-check.md` in this
-skill's folder, as a Markdown file with the code in one fenced block. Pipe it straight
-into Node (fill in the path to this skill's folder); it writes no file:
-
-```
-awk '/^````js$/{f=1;next} /^````$/{f=0} f' "<this skill's folder>/scripts/keyword-check.md" | node --input-type=module - "phrase one" "phrase two" --country us
-```
-
-It asks Apple's public search API (no key) for the top 10 apps per phrase and prints
-each one's rating count and whether the phrase is in its name. Its order is close to
-the phone's but not identical: use it to judge the competition, not as your rank.
+**Who owns it.** For each phrase, ask Apple's public iTunes Search API (no key, no
+account) for the top 10 apps with the session's web fetch tool:
+`https://itunes.apple.com/search?term=<phrase, URL encoded>&entity=software&country=us&limit=10`
+(change `country` for other storefronts). From the JSON `results`, list each app's
+`trackName` and `userRatingCount` (missing means 0), then count two things: apps
+under 100 ratings, and apps whose name holds every word of the phrase. Write the
+counts and the list into `store/keywords.md`; do not estimate them. If the API
+answers with an error, say which phrase was skipped. The API's order is close to App
+Store search on a phone but not identical: use it to judge the competition, not as
+your rank. Add `screenshotUrls` when the user wants to look at the competition.
 
 Score each phrase in `store/keywords.md`:
 

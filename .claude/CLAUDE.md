@@ -7,11 +7,15 @@
   Outside contributors still use pull requests, per `CONTRIBUTING.md`.
 - No long dashes (em or en) anywhere. Plain words.
 - **The plugin is the `plugin/` folder** (decided 2026-12-01, after Anthropic's plugin
-  directory refused 0.2.0). Only Markdown, text, JSON, YAML and images go in it: a
-  script or code template is a Markdown file with one fenced block that the skill
-  pipes into Node or writes into the user's project. No `#!` files, no env reads,
-  no `plugin.json` fields outside the directory's list. `validate.mjs` enforces it.
-  The folder to submit to the directory is `plugin`.
+  directory refused 0.2.0). It is skills only (decided 2026-12-10, after the
+  directory refused 0.5.0 on restricted files; the likely hits, unconfirmed because
+  the refusal names no file, were scripts held in Markdown and piped into Node): no
+  script, no YAML flow, no command that names a plugin file, under 450 KiB of
+  non-image files. A code template (one fenced block written into the user's
+  project) is fine. Anything that runs a script goes in `tools/`, The Last Mile
+  Tools, a GitHub only add-on that lists `the-last-mile` as a dependency. No `#!`
+  files, no env reads, no `plugin.json` fields outside the directory's list.
+  `validate.mjs` enforces it. The folder to submit to the directory is `plugin`.
 
 ## Gotchas
 

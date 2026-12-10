@@ -40,6 +40,8 @@ Skip this step if nothing user facing changed.
 
 **Screen history.** If the project keeps one (a `screen-history/config.mjs`, or
 the path the rules file names), run the screen-history skill's `status` command.
+That skill comes with The Last Mile Tools; if it is not installed here, say in the
+summary that the history was not checked, and why.
 A visual change is not finished until it is in the history: if it says BEHIND
 (screen code changed since the newest recorded version) or OPEN (a difference
 with no note), record the version and write the notes now when a device for it

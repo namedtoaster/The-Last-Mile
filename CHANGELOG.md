@@ -1,5 +1,41 @@
 # Changelog
 
+## 0.6.0 (unreleased)
+
+- **Two editions: a skills-only plugin for Anthropic's directory, and a Tools add-on
+  from GitHub.** The directory's validate of 0.5.0 (2026-12-10) still refused
+  restricted files: from an organization it has not Verified, it takes no file the
+  plugin's text names in a shell or interpreter command, no file with code outside a
+  fenced block, and no more than 500 KiB of files other than images (0.5.0 had
+  507,756 bytes). The scripts held in Markdown and piped into Node were exactly
+  that, so instead of working around the rule, `plugin/` no longer holds them:
+  - **`plugin/` (The Last Mile)** is skills, references and code templates only, and
+    is what the directory gets. Its non-image files are now 377,790 bytes.
+  - **`tools/` (The Last Mile Tools)** is a new add-on plugin in the same
+    marketplace, with `screen-history` (moved here whole, with its walk recorder and
+    page builder) and a new `ship-board` skill (the animated status board, the old
+    `ship/scripts/board.md`). It lists The Last Mile as a dependency, so
+    `/plugin install the-last-mile-tools@the-last-mile` installs both.
+- **ship shows the board without a script.** It checks each page itself and shows
+  the board as a table in the reply, reads GitHub's page checks from the
+  `last-mile-checks` branch itself, and hands over the animated page as well when
+  `ship-board` is installed.
+- **store-listing's keyword check is a step, not a script.** Claude asks Apple's
+  public search API for the top 10 apps per phrase and counts the same two numbers
+  (apps under 100 ratings, phrase in the name). `scripts/keyword-check.md` is gone.
+- **see-it-work's Maestro flows are written from instructions.** The two `.yaml`
+  templates are gone; `references/layers.md` says what the smoke flow and a journey
+  do, step by step.
+- **screen-atlas, session-end, ship and see-it-work** say when a step needs the
+  Tools add-on, with a link to the README's "Two editions".
+- **sync copies both folders.** `sync/sync.mjs` now copies `plugin/skills` and
+  `tools/skills`. A project's copy from before 0.6.0 removes `screen-history`; the
+  sync skill and `sync/README.md` say to fetch the new copy.
+- **`validate.mjs` enforces the new clauses** for `plugin/`: no `scripts/` folder,
+  no YAML or JSON file but `plugin.json`, no command (in a code span or fenced block)
+  that names a file of the plugin, and non-image files under a 450 KiB budget. It
+  also checks `tools/` skills, and that a `plugin/` skill names only `plugin/` files.
+
 ## 0.5.0 (unreleased)
 
 - **Ready for Anthropic's plugin directory again.** The directory's check of 0.2.0

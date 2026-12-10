@@ -5,6 +5,10 @@ description: Keep every version of what the app looks like, like git for its scr
 
 # Screen history
 
+Part of The Last Mile Tools, the add-on installed from GitHub, because it runs
+scripts. The screen-atlas, see-it-work, ship and session-end skills it points at
+come with The Last Mile itself, which this add-on installs as a dependency.
+
 A screen atlas is a snapshot: it goes stale the day a screen changes and shows
 nothing about change. This keeps every version. Each release, and main after any
 merge that changes a screen, is captured and kept; any version can be compared

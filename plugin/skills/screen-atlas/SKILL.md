@@ -21,7 +21,10 @@ written sequence as a recorded journey.
 
 **One snapshot, or every version?** This builds one catalogue, now. To keep
 every release and see what changed between them, use the screen-history skill:
-it uses the same seam and these same capture traps.
+it uses the same seam and these same capture traps. It comes with The Last Mile
+Tools, the GitHub install
+(https://github.com/namedtoaster/the-last-mile#two-editions), because it runs
+scripts.
 
 ## 1. Check the app has the seam, or stop here
 

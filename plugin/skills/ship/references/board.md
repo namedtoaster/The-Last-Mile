@@ -2,55 +2,40 @@
 
 One row for everything between the app and the stores, so the user can see where the
 release stands at a glance, on a phone or a desktop. The ship skill keeps the rows in
-a status file; the board script turns them into an animated page and a board in the
-terminal. The script is held in `scripts/board.md` (in this skill's folder) as a
-Markdown file with the code in one fenced block, which is piped straight into Node.
-Never copy it into the project.
+a status file and shows them itself, as below. With The Last Mile Tools installed
+(the GitHub install, see https://github.com/namedtoaster/the-last-mile#two-editions),
+its ship-board skill also draws the file as an animated page and a colored board in
+the terminal.
 
 ## Where it lives
 
 `store/status.json` in the project, next to `store/listing.md`. Commit it: it is the
-release's state, and the next session starts from it. The page the script writes
-(`store/status.html`) is rebuilt every run, so the project can ignore it in git.
+release's state, and the next session starts from it.
 
 ## Showing it
 
-From the project root, with the path to this skill's folder filled in:
+1. **Check the pages.** For every row with a `url` (a page the stores need to load),
+   fetch it with the session's web fetch tool, or ask for its status code with
+   `curl`, following redirects. Set the row `done` when it loads (a 2xx answer) and
+   `blocked`, with what came back in `detail`, when it does not. A page the session
+   cannot reach keeps its state; see the next section.
+2. **Show the board** in the reply as a table grouped by `group`, in file order:
+   state, title, detail, and `you` on rows only the user can do. Above it, list the
+   `owner: "you"` rows that are not done, each with its main link. On an update the
+   table has only the few rows "An update" below allows.
+3. **If the ship-board skill is installed** (The Last Mile Tools), use it as well:
+   it writes the animated page and hands it to the user.
+4. **Give the gist in a line or two,** led by what only the user can do.
 
-```
-awk '/^````js$/{f=1;next} /^````$/{f=0} f' "<this skill's folder>/scripts/board.md" | node --input-type=module - store/status.json
-```
-
-The `awk` part takes the code out of its Markdown file exactly, and Node runs it from
-the pipe, so nothing is written but the page. Options go after `store/status.json`:
-`--html <file>`, `--no-check`, `--wait`, `--open`, `--no-color`, `--truecolor`.
-
-It checks every row that has a `url` (a page the stores need to load), prints the
-board, and writes the page. Then:
-
-- **Hand the user the page itself.** It is the board meant for people, and a text
-  summary is not a substitute. Use the first of these the session has:
-  1. **An artifact tool** (publishes a page to claude.ai): publish
-     `store/status.html`. Save the link in the status file as `"artifact"`, and next
-     time update that same artifact by its link, so the user keeps one link that is
-     always current. Mention the link in the reply.
-  2. **A tool that sends files to the user:** send `store/status.html` so the app
-     renders it.
-  3. **Neither (a desktop terminal):** run with `--open` to open it in the browser,
-     and give the file path.
-- **Give the board's gist in a line or two,** led by what only the user can do, since
-  the terminal output may not show its colors where the user reads it.
-- Never report a page as live, or as broken, unless a check said so.
+Never report a page as live, or as broken, unless a check said so.
 
 ## Pages a session cannot reach
 
 Cloud sessions (the Claude app on a phone, Claude Code on the web) block most of the
-web, so the script cannot check the user's own site from there. GitHub is always
+web, so the session cannot check the user's own site from there. GitHub is always
 reachable, so GitHub does the checking: `templates/last-mile-checks.md` holds a
 workflow that checks every `url` in the status file from GitHub's network and saves
-the results to a `last-mile-checks` branch. The script reads that branch with `git
-fetch` whenever it cannot reach a page itself. No settings, no keys, private repos
-work.
+the results to a `last-mile-checks` branch. No settings, no keys, private repos work.
 
 - **Install it** when the project is on GitHub and has no
   `.github/workflows/last-mile-checks.yml`: write the template's code block there
@@ -58,9 +43,13 @@ work.
   the status file, and tell the user in one line what it does.
 - **It runs** whenever `store/status.json` is pushed, and from the Actions tab. It
   has no schedule: a six hourly run used up a free account's Actions minutes.
+- **Read the results** when a page cannot be reached from the session: fetch the
+  `last-mile-checks` branch from `origin` and read its `checks.json`. Each page
+  there has `ok`, `status` and `checked` (when GitHub checked it). Use a result only
+  when it is newer than the last change to `store/status.json`.
 - **For a fresh check** after changing a row or fixing a page: commit and push the
-  status file (or start the workflow with the session's GitHub tools), then run the
-  script with `--wait`. It waits up to two minutes for results newer than the file.
+  status file (or start the workflow with the session's GitHub tools), wait a minute
+  or two, and read the branch again.
 - A row GitHub has not checked yet says so and keeps its state. If it stays that way,
   the workflow did not run: check the Actions tab is enabled and the file is on the
   branch that was pushed.
@@ -95,7 +84,7 @@ work.
 | `since` | When the current state began (ISO time), shown as "for 2 days". Use for reviews. |
 | `artifact` | The link of the published board, kept so each update goes to the same page. Top level, not per row. |
 | `links` | `[{ "label", "url" }]`: where to go to get it done, first one the main button. See below. |
-| `url` | A page that must load. The script checks it each run and sets the state itself: `done` when it loads, `blocked` when it returns an error. |
+| `url` | A page that must load. Checked each time the board is shown, which sets the state: `done` when it loads, `blocked` when it returns an error. |
 
 ## Links
 

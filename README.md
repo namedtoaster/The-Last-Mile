@@ -34,11 +34,31 @@ Then, in your app's folder:
 /ship
 ```
 
-The plugin itself is the [`plugin/`](plugin/) folder: skills, plus the scripts and
-code templates they use, held as Markdown. Everything else here (evals, checks,
-sync) is for working on it.
+That gets every skill. For the two features that run scripts (the screen history
+and the animated status board), install the Tools add-on instead, which brings the
+plugin with it:
 
-![Version](https://img.shields.io/badge/version-0.5.0-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Stage](https://img.shields.io/badge/status-early-orange)
+```
+/plugin install the-last-mile-tools@the-last-mile
+```
+
+### Two editions
+
+| | The Last Mile | The Last Mile Tools (add-on) |
+| --- | --- | --- |
+| Folder | [`plugin/`](plugin/) | [`tools/`](tools/) |
+| Install | `/plugin install the-last-mile@the-last-mile`, or from Anthropic's plugin directory | `/plugin install the-last-mile-tools@the-last-mile` (installs The Last Mile too) |
+| What you get | Every skill: `/ship`, the rejection sweep, store listing, the status board as a table, see-it-work, screen atlas and the rest | Adds `screen-history` (every version of your screens, with an Android walk recorder) and `ship-board` (the status board as an animated page you can open on your phone) |
+| Runs scripts of its own | No. Skills, references and code templates only | Yes, three, each a Markdown file you can read before it runs |
+
+Why two: Anthropic's plugin directory takes plugins from organizations it has not
+Verified only when they bundle no runnable scripts. So the directory carries the
+skills-only edition, and the add-on carries the scripts. If you came from the
+directory and want the screen history or the animated board, add this marketplace
+and install the add-on with the two commands above. Everything else in this repo
+(evals, checks, sync) is for working on the plugins.
+
+![Version](https://img.shields.io/badge/version-0.6.0-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Stage](https://img.shields.io/badge/status-early-orange)
 
 ## What `/ship` does
 
@@ -161,7 +181,8 @@ written for any stack; see-it-work is still Expo first.
 | reference-hunt | Finds how real apps solve a screen and saves a reference card |
 | store-listing | Writes the store listing from evidence: keywords a small app can win, one lane for the name and subtitle, three screenshot captions, and a dated record to measure changes against |
 | screen-atlas | Captures every screen in your app and lays them out as the flows people walk, so you can see the whole thing at once |
-| screen-history | Keeps every version of what your app looks like, on your own machine: each release and each change on main, with before and after side by side and a plain note for every real change. Android flows are recorded tap by tap; iPhone is captured screen by screen |
+| screen-history (Tools add-on) | Keeps every version of what your app looks like, on your own machine: each release and each change on main, with before and after side by side and a plain note for every real change. Android flows are recorded tap by tap; iPhone is captured screen by screen |
+| ship-board (Tools add-on) | Draws the release status board `/ship` keeps as an animated page you can open on your phone, and a colored board in the terminal. Without it, `/ship status` shows the same board as a table |
 | feature-demo | Builds a tap-through demo of a feature in the app's own colours, so you can see it and argue with it before it ships |
 | connect-tools | Connects Claude to the services your app uses (RevenueCat, PostHog, Sentry, Expo and more) through their official MCP servers, from a checked list |
 | research | Answers a question from official sources and files it where it will be read again |

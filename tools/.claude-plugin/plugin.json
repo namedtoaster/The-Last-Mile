@@ -1,0 +1,15 @@
+{
+  "name": "the-last-mile-tools",
+  "displayName": "The Last Mile Tools",
+  "version": "0.6.0",
+  "description": "The script-powered parts of The Last Mile, for installs from GitHub: the screen history (every version of what the app looks like, with an Android walk recorder and a page that compares versions) and the animated release status board. Installs The Last Mile itself as a dependency.",
+  "author": {
+    "name": "Dave Campbell",
+    "url": "https://github.com/namedtoaster"
+  },
+  "homepage": "https://github.com/namedtoaster/the-last-mile#two-editions",
+  "repository": "https://github.com/namedtoaster/the-last-mile",
+  "license": "MIT",
+  "keywords": ["app-store", "google-play", "screenshots", "release", "status-board"],
+  "dependencies": ["the-last-mile"]
+}

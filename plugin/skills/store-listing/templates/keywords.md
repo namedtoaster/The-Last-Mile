@@ -19,7 +19,7 @@ searched, who owns it, and every change since. The values to paste live in
 ## Candidate phrases
 
 Demand is Apple Ads popularity, 1 to 5 dots. "Under 100" and "in name" are from
-the keyword check (`scripts/keyword-check.md` in the store-listing skill), top 10.
+the keyword check (step 3 of the store-listing skill), top 10.
 
 | Phrase | Demand | Under 100 ratings | In name | Verdict | Used in |
 | --- | --- | --- | --- | --- | --- |

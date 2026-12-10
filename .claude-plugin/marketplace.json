@@ -9,7 +9,12 @@
     {
       "name": "the-last-mile",
       "source": "./plugin",
-      "description": "/ship takes any mobile app to the App Store and Google Play: rejection sweep against sourced store traps, release build, store listing, upload and submit. Plus skills for the days between releases: an App Store review check before submitting, setup, connecting your services through MCP, session end, seeing changes work, design references, a screen atlas of your whole app, a screen history that keeps every version of it, feature demos, research, goals, porting features, cutting structural clutter, one time hints and prompts, community research, search pages, fact checking, and improving skills from the projects that use them."
+      "description": "/ship takes any mobile app to the App Store and Google Play: rejection sweep against sourced store traps, release build, store listing, upload and submit. Plus skills for the days between releases: an App Store review check before submitting, setup, connecting your services through MCP, session end, seeing changes work, design references, a screen atlas of your whole app, feature demos, research, goals, porting features, cutting structural clutter, one time hints and prompts, community research, search pages, fact checking, and improving skills from the projects that use them. Skills only, no scripts of its own."
+    },
+    {
+      "name": "the-last-mile-tools",
+      "source": "./tools",
+      "description": "Add-on for The Last Mile with the two features that run scripts: a screen history that keeps every version of what the app looks like (with an Android walk recorder and a page that compares versions), and the release status board as an animated page. Installing it installs The Last Mile too."
     }
   ]
 }
