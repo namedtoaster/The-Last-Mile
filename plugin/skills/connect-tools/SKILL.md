@@ -56,17 +56,17 @@ alternative: it adds the vendor's skills too. Never both. Then, for each one the
      The default for sign in servers like Sentry, PostHog, Stripe, Expo.
    - **project** (`-s project`): writes `.mcp.json` in the repo so everyone who
      clones it gets the server. Only for servers that sign in through the browser,
-     because `.mcp.json` is committed. Never put a key in it; if a server needs a
-     key, reference an environment variable with the `${NAME}` form `.mcp.json`
-     supports, and tell the user where to set it.
+     because `.mcp.json` is committed. Never put a key in it. A server that needs a
+     key goes in local or user scope instead.
    - **local** (the default when no scope is given): this project, this machine,
      not committed. Use for servers that need a pasted key and are only for this app.
 3. **Add it** with the command in `servers.md`. Sign in servers: run the command,
    then the user types `/mcp`, picks the server and signs in in the browser. Key
    servers: ask the user to create the key in the vendor's dashboard (give the exact
-   screen from the vendor's docs, fetched today), and have them run the command
-   themselves or set the environment variable, so the key never passes through the
-   chat. Prefer a read only key whenever the vendor offers one.
+   screen from the vendor's docs, fetched today), and have them run the add command
+   themselves with the key pasted into it, so the key never passes through the chat.
+   Never look for a key on the machine (environment variables, dotfiles, keychains,
+   other projects' configs): ask the user for it. Prefer a read only key whenever the vendor offers one.
 4. **Prove it works.** Call one harmless read tool (list projects, list apps, the
    current user) and show the result in one line. A server that is listed but
    fails here is not connected; say so. Then check this app's own project is in
@@ -112,5 +112,5 @@ it.
 ## Finish
 
 Show the final table (service, scope, read only or not, proved working or not) and
-anything the user still has to do by hand (sign in through `/mcp`, set a variable,
-restart).
+anything the user still has to do by hand (sign in through `/mcp`, run an add
+command with their key, restart).

@@ -57,14 +57,11 @@ jobs:
           writeFileSync(out, JSON.stringify(saved, null, 2) + '\n');
           EOF
 
+      # Pushes with the sign in actions/checkout already set up, so no token is named here.
       - name: Save to the last-mile-checks branch
-        env:
-          TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          dir="$(mktemp -d)" && cd "$dir"
-          git init -q -b last-mile-checks
-          cp "$RUNNER_TEMP/checks.json" .
-          git add checks.json
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Page checks'
-          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" last-mile-checks
+          blob="$(git hash-object -w "$RUNNER_TEMP/checks.json")"
+          tree="$(printf '100644 blob %s\tchecks.json\n' "$blob" | git mktree)"
+          commit="$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" -m 'Page checks')"
+          git push -qf origin "$commit:refs/heads/last-mile-checks"
 ````

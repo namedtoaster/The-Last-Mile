@@ -8,7 +8,7 @@ It finds what will get the app rejected before a reviewer does, checking it agai
 store traps that caught real apps (each with the official rule and the date it was
 last checked), fixes what it can, builds the release, writes the store listing, and
 uploads and submits after you say yes. The other skills in this plugin are for the
-days between releases: setup, session end, seeing a change work, a screen atlas,
+days between releases: an App Store review check, setup, session end, seeing a change work, a screen atlas,
 a screen history kept per version, store listings, research, goals and more.
 
 This folder is the plugin itself. The project around it (evals, checks, sync for

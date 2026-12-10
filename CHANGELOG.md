@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.5.0 (unreleased)
+
+- **Ready for Anthropic's plugin directory again.** The directory's check of 0.2.0
+  (2026-11-18) and of 0.3.0 (2026-12-02) asked for a secret to come from a
+  `userConfig` option marked `sensitive` instead of from the user's machine. The
+  plugin ships no MCP server or hook that needs a secret, so the fix is to stop
+  pointing at one: the Last Mile checks workflow now pushes with the sign in
+  `actions/checkout` already set up, instead of naming `secrets.GITHUB_TOKEN`;
+  `connect-tools` no longer suggests a `${NAME}` environment variable in `.mcp.json`
+  and says never to look for a key on the machine, only to ask the user;
+  `ship/references/stacks.md` uses `YOUR_KEY_ID` placeholders and says secret build
+  values come from the user, not the machine. `claude plugin validate plugin` passes
+  with no directory findings. Submit the `plugin` folder, not the repository root.
+- **New skill: `app-store-review`.** A short entry point under the name the stores
+  use (Apple's "App Review Guidelines", Google's "Prepare your app for review"). It
+  runs ship's sweep mode, or ship's rejection step when the user pastes a rejection,
+  and stops before any build or upload. `ship` is unchanged.
+- **README: Fixes merged upstream.** The two fixes from the sweep that other apps'
+  maintainers merged: RenzoBeux/Dashboarr#509 and skepjandi/gitnotes#1837.
+
 ## 0.4.0 (unreleased)
 
 - **New skill: `screen-history`, git for what the app looks like.** Keeps every

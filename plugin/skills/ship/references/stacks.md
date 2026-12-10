@@ -46,7 +46,7 @@ have already seen.
 | --- | --- | --- | --- |
 | Expo | `eas build --platform ios --profile production` (cloud; `--local` builds on your Mac) | `eas build --platform android --profile production` | `eas submit --platform ios` / `android`, or `--auto-submit` on the build. Runs on macOS, Linux and Windows. Android needs a Google service account key and, for the first submission, the app created in Play Console |
 | React Native | Xcode: `Release` scheme, device set to "Any iOS Device (arm64)", Product, Archive | `npx react-native build-android --mode=release`; the bundle is at `android/app/build/outputs/bundle/release/app-release.aab` | Xcode Organizer for iOS; Play Console or fastlane for Android |
-| Flutter | `flutter build ipa`; the `.ipa` lands in `build/ios/ipa` | `flutter build appbundle`; the bundle lands in `build/app/outputs/bundle/release/app.aab` | Apple's Transporter app, or `xcrun altool --upload-app --type ios -f build/ios/ipa/*.ipa --apiKey <key> --apiIssuer <issuer>`; Play Console or fastlane for Android |
+| Flutter | `flutter build ipa`; the `.ipa` lands in `build/ios/ipa` | `flutter build appbundle`; the bundle lands in `build/app/outputs/bundle/release/app.aab` | Apple's Transporter app, or `xcrun altool --upload-app --type ios -f build/ios/ipa/*.ipa --apiKey YOUR_KEY_ID --apiIssuer YOUR_ISSUER_ID`, with the user typing their own IDs; Play Console or fastlane for Android |
 | Capacitor | build the web app, `npx cap sync`, then as native iOS | build the web app, `npx cap sync`, then as native Android | as native iOS and native Android |
 | .NET MAUI | `dotnet publish -f net8.0-ios -c Release -p:ArchiveOnBuild=true -p:RuntimeIdentifier=ios-arm64` with signing properties; needs a Mac, or a paired Mac from Windows | `dotnet publish -f net8.0-android -c Release` with keystore properties; produces AAB and APK, the signed AAB has `-signed` in its name | Transporter or Xcode for iOS; Play Console or fastlane for Android |
 | Kotlin Multiplatform | as native iOS, from the iOS app project | as native Android | as native iOS and native Android |
@@ -98,7 +98,9 @@ against a page:
    often comes from it, and the release bundle fails without it.
 3. Set the environment variables the app config reads for a store build (look for
    `process.env` in `app.config.*` and the `env` of the production profile in
-   `eas.json`), then `npx expo prebuild --no-install`. A config that reads files the
+   `eas.json`), then `npx expo prebuild --no-install`. Public values come from
+   `eas.json`; for anything secret use a placeholder, or ask the user, never a value
+   read from their machine. A config that reads files the
    repo keeps secret (`google-services.json`, keys) needs a placeholder; repos often
    commit an `.example` copy.
 4. Read `ios/<App>/Info.plist`, then on Android run

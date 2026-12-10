@@ -38,7 +38,7 @@ The plugin itself is the [`plugin/`](plugin/) folder: skills, plus the scripts a
 code templates they use, held as Markdown. Everything else here (evals, checks,
 sync) is for working on it.
 
-![Version](https://img.shields.io/badge/version-0.4.0-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Stage](https://img.shields.io/badge/status-early-orange)
+![Version](https://img.shields.io/badge/version-0.5.0-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Stage](https://img.shields.io/badge/status-early-orange)
 
 ## What `/ship` does
 
@@ -91,6 +91,19 @@ drafts a short reply, and resubmits.
 Then [tell us what caught you](https://github.com/namedtoaster/the-last-mile/issues/new?template=this-caught-me.yml).
 Every rejection someone reports becomes a check for everyone after them.
 
+## Fixes merged upstream
+
+The sweep run on other people's open source apps, with the fix sent as a pull
+request. Only fixes the project's own maintainers merged are listed.
+
+| App | What the sweep found and fixed | Pull request | Merged |
+| --- | --- | --- | --- |
+| [Dashboarr](https://github.com/RenzoBeux/Dashboarr) | Replaced the default iOS Face ID text a library wrote, and dropped an unused microphone prompt | [RenzoBeux/Dashboarr#509](https://github.com/RenzoBeux/Dashboarr/pull/509) | 2026-11-14 |
+| [gitnotes](https://github.com/skepjandi/gitnotes) | Replaced the default iOS Face ID text a library wrote, and dropped an unused camera prompt | [skepjandi/gitnotes#1837](https://github.com/skepjandi/gitnotes/pull/1837) | 2026-11-04 |
+
+Both come from one trap: [permission prompts that still say what the library
+wrote](plugin/skills/ship/references/traps.md#permission-prompts-that-still-say-what-the-library-wrote).
+
 ## Want a second look before you submit?
 
 I'll run the checks on your app myself and send you what I find, each with the file
@@ -139,6 +152,7 @@ written for any stack; see-it-work is still Expo first.
 | Skill | What it does |
 | --- | --- |
 | ship | Rejection sweep, version bump, release build, store listing, upload and submit |
+| app-store-review | `/ship sweep` under the name the stores use: runs ship's rejection sweep against App Review and Google Play review before you submit, and stops before any build or upload |
 | extract-lessons | Harvests a finished session for anything general enough to help beyond one project, and usually finds nothing |
 | fact-check | Re-checks the store rules against the official pages and updates their dates |
 | setup | Interview that writes your rules file, first goal, handoff file and release checklist |

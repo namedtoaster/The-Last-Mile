@@ -35,3 +35,12 @@
   appended ten empty lines to `evals/results/history.jsonl`. Rule: run the evals with
   `PATH=$HOME/.local/bin:$PATH node evals/run.mjs`, and if a run takes 0 seconds per
   fixture, revert history.jsonl before committing.
+- **2026-12-10: the directory's "use a `user_config` option (`sensitive: true`)" finding
+  fires on text, not only on code.** It stayed on 0.3.0 after every env read in the
+  scripts was gone. What was left: a workflow template naming `secrets.GITHUB_TOKEN`,
+  connect-tools suggesting a `${NAME}` variable in `.mcp.json`, and an `altool --apiKey
+  <key>` example. 0.5.0 removed all three (placeholders are `YOUR_KEY_ID` style).
+  Unconfirmed which one tripped it: the refusal names no file. Rule: in `plugin/`, never
+  tell Claude or the user to read a secret from the machine; ask the user, or use
+  `YOUR_...` placeholders. A submission's folder is fixed: moving to `plugin/` needs a
+  new submission with plugin path `plugin`, not a new push.
