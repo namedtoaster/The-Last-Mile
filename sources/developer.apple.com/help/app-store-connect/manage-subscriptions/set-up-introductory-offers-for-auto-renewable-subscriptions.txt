@@ -1,5 +1,5 @@
 Source: https://developer.apple.com/help/app-store-connect/manage-subscriptions/set-up-introductory-offers-for-auto-renewable-subscriptions
-Fetched: 2026-10-14
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 # Set up introductory offers for auto-renewable subscriptions
@@ -126,7 +126,7 @@ Free Trial
 
 Although you can create an introductory offer for each subscription product in App Store Connect, each person is only eligible to redeem one introductory offer per subscription group.
 
-Learn how to set up introductory offers with the App Store Connect API.
+Learn how to set up introductory offers with the App Store Connect API
 
 Required role: Account Holder, Admin, App Manager, or Marketing. View role permissions.
 
@@ -146,7 +146,7 @@ Select the countries or regions where you want to offer a discounted price, and 
 
 Choose the start and end dates for your introductory offer. If you choose today as the start date, your introductory offer begins immediately. Offers end on the selected end date, with the exact time varying by region.
 
-Click Next. If you create new offers that have overlapping dates, the latest action overwrites existing introductory offers. Learn about available offers and subscriber eligibility using the In-App Purchase API.
+Click Next. If you create new offers that have overlapping dates, the latest action overwrites existing introductory offers. Learn about available offers and subscriber eligibility using the In-App Purchase API
 
 Choose Pay as you go, Pay up front, or Free, then choose the appropriate duration, country or region, and price. To search from a larger list of price points, click See Additional Prices.
 

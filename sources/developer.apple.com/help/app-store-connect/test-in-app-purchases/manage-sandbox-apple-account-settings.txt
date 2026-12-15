@@ -1,5 +1,5 @@
 Source: https://developer.apple.com/help/app-store-connect/test-in-app-purchases/manage-sandbox-apple-account-settings
-Fetched: 2026-10-19
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 # Manage Sandbox Apple Account settings
@@ -610,7 +610,7 @@ Select whether each member in the family is allowed to share and receive purchas
 
 You can manage a Sandbox Test Family at any time in App Store Connect. Use the following steps to add or remove test accounts serving as family members and modify whether they can share purchases.
 
-Note: Testers can also modify whether each family member shares purchases with other members of the Sandbox Test Family in their iOS Sandbox Account Settings. Learn more.
+Note: Testers can also modify whether each family member shares purchases with other members of the Sandbox Test Family in their iOS Sandbox Account Settings. Learn more
 
 Select Users and Access at the top of the page.
 

@@ -1,5 +1,5 @@
 Source: https://support.google.com/googleplay/android-developer/answer/9867159
-Fetched: 2026-10-19
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 # Manage target audience and app content settings
@@ -37,7 +37,7 @@ If you create a new app or publish an update to an existing app, you’ll be req
 
 Before filling out the Target audience and content section, you must have declared whether or not your app contains ads, and provided instructions for app access. You must also have added a privacy policy.
 
-- Open Play Console and go to the App content page (Policy > App content).
+- Open Play Console and go to the App content page (Monitor and improve > Policy and programs > App content).
 
 - Under "Target audience and content," click Start. If you’ve previously filled out the Target audience and content section and want to make changes, click Manage. Fill out each section accordingly:
 

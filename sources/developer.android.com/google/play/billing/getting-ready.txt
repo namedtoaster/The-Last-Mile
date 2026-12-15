@@ -1,5 +1,5 @@
 Source: https://developer.android.com/google/play/billing/getting-ready
-Fetched: 2026-11-16
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 Reminder: By Aug 31, 2026, all new apps and updates to existing apps must use Billing Library version 8 or later. If you need more time to update your app, you can request an extension until Nov 1, 2026. Learn about Play Billing Library version deprecation.
@@ -67,7 +67,7 @@ file as shown:
 ### Groovy
 
 dependencies {
-def billing_version = "9.1.0"
+def billing_version = "9.2.1"
 
 implementation "com.android.billingclient:billing:$billing_version"
 }
@@ -75,7 +75,7 @@ implementation "com.android.billingclient:billing:$billing_version"
 ### Kotlin
 
 dependencies {
-val billing_version = "9.1.0"
+val billing_version = "9.2.1"
 
 implementation("com.android.billingclient:billing:$billing_version")
 }
@@ -89,7 +89,7 @@ build.gradle file as shown:
 ### Groovy
 
 dependencies {
-def billing_version = "9.1.0"
+def billing_version = "9.2.1"
 
 implementation "com.android.billingclient:billing-ktx:$billing_version"
 }
@@ -97,7 +97,7 @@ implementation "com.android.billingclient:billing-ktx:$billing_version"
 ### Kotlin
 
 dependencies {
-val billing_version = "9.1.0"
+val billing_version = "9.2.1"
 
 implementation("com.android.billingclient:billing-ktx:$billing_version")
 }
@@ -329,10 +329,10 @@ purchases. You won't receive notifications for one-time product purchases.
 
 - Get all notifications for subscriptions and one-time products -
 receive notifications for all subscription and voided purchase events.
-You'll also receive one-time product purchase events, such as
-ONE_TIME_PRODUCT_PURCHASED and ONE_TIME_PRODUCT_CANCELED. See
-One-time purchase lifecycle to learn more about these purchase
-events.
+You'll also receive one-time product events, such as
+ONE_TIME_PRODUCT_PURCHASED, ONE_TIME_PRODUCT_CANCELED, and
+ONE_TIME_PRODUCT_REWARDED. See
+One-time purchase lifecycle to learn more about these events.
 
 - Click Save changes.
 

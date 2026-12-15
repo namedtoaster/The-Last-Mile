@@ -1,5 +1,5 @@
 Source: https://support.google.com/googleplay/android-developer/answer/9859455
-Fetched: 2026-11-16
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 # Prepare your app for review
@@ -63,7 +63,7 @@ Note: If you previously added a privacy policy and want to make changes, click M
 
 ### Ads
 
-You must declare whether your app contains ads. This includes ads delivered through third-party ad software development kits (SDKs), display ads, native ads, or banner ads). Apps that contain ads show a "Contains ads" label on their store listing. This label will be visible to all Play Store users.
+You must declare whether your app contains ads. This includes ads delivered through third-party ad software development kits (SDKs), display ads, native ads, or banner ads). Apps that contain ads show a "Contains ads" label on their store listing. This label will be visible to all Play Store users. Tip for pre-registration apps, if you are running a pre-registration campaign, complete your Ads declaration before pre-registration starts. Changing your declaration from "No, my app does not contain ads" to "Yes, my app contains ads" while pre-registration is active makes previously pre-registered users ineligible for automatic installation (they will still receive a launch notification to install manually). See pre-registration preparation guidelines for more information.
 
 Note: The "Contains ads" label isn't meant to cover whether an app contains other kinds of commercial content, like paid product placement or offers to make in-app purchases or upgrades. If your app includes paid product placements, ensure they comply with local laws.
 

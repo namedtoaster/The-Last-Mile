@@ -1,5 +1,5 @@
 Source: https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy
-Fetched: 2026-10-12
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 # Manage app privacy
@@ -12,9 +12,9 @@ Responses are provided at the app level and should accurately represent your app
 
 Note: You’re responsible for keeping your responses accurate and up to date. If your practices change, update your responses in App Store Connect.
 
-Learn about privacy and data.
+Learn about privacy and data
 
-Learn about responding to app privacy questions.
+Learn about responding to app privacy questions
 
 Required role: Account Holder, Admin, or App Manager. View role permissions.
 

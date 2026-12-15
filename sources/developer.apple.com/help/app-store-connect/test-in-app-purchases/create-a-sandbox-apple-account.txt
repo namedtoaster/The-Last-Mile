@@ -1,10 +1,10 @@
 Source: https://developer.apple.com/help/app-store-connect/test-in-app-purchases/create-a-sandbox-apple-account
-Fetched: 2026-10-19
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 # Create a Sandbox Apple Account
 
-If your app offers In-App Purchases or Apple Pay, you can test this functionality by creating Sandbox accounts in App Store Connect and using them to sign in to devices that are running a development-signed version of your app. You’ll need to enable Developer Mode on each device so you can use it to test your app.
+If your app offers In-App Purchases or Apple Pay, you can test this functionality by creating Sandbox accounts in App Store Connect and using them to sign in to devices that are running a development-signed version of your app. You’ll need to enable Developer Mode on each device so you can use it to test your app. Learn how to set up your sandbox accounts properly to test your purchase flow before review
 
 Testing In-App Purchases and testing Apple Pay require signing into a Sandbox account in different ways:
 
@@ -57,5 +57,6 @@ In the dialog that appears, click Delete Account.
 If you delete a sandbox tester, the associated Sandbox account and email can no longer be used as an App Store Connect user, to test in the sandbox environment, or to make purchases on the iTunes Store or App Store.
 
 Related
+App Review Help
 Testing at all Stages of Development with Xcode and Sandbox
 Testing In-App Purchases with Sandbox

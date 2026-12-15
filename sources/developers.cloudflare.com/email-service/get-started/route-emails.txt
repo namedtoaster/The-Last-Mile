@@ -1,5 +1,5 @@
 Source: https://developers.cloudflare.com/email-service/get-started/route-emails/
-Fetched: 2026-10-12
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 Route incoming emails sent to your domain to existing mailboxes, Workers for processing, or other destinations.
@@ -10,6 +10,9 @@ You must be using Cloudflare DNS to use Email Service.
 ## Set up your domain
 
 Before using Email Routing, configure your domain.
+
+Note
+If your domain already has MX records from another email provider, onboarding fails with error 2008 ("Non-Cloudflare MX records exist"). Follow Move to Email Routing from another provider instead of onboarding directly.
 
 In the Cloudflare dashboard, go to Compute > Email Service > Email Routing.
 
@@ -86,6 +89,10 @@ If you do not see the email right away, check your spam folder.
 
 Use Workers to process emails with custom logic before forwarding or responding.
 
+### Prerequisites
+
+Because this Worker calls message.forward(), the forwarding address must be a verified destination address on your Cloudflare account. Before you deploy or test the Worker, add and verify the destination address in the Cloudflare dashboard. To add and verify an address, refer to Add a destination address.
+
 ### Create an email processing Worker
 
 Create a new Worker project:
@@ -117,7 +124,7 @@ import { createMimeMessage } from "mimetext";
 // Configuration - Update these values
 // ============================================
 const YOUR_DOMAIN = "yourdomain.com"; // Replace with your verified domain
-const FORWARD_TO_EMAIL = "your-team@example.com"; // Replace with where you want emails forwarded
+const FORWARD_TO_EMAIL = "your-team@example.com"; // Replace with a verified destination address on your account
 
 export default {
 async email(message, env, ctx): Promise<void> {
@@ -131,13 +138,12 @@ console.log(
 
 // Route based on recipient
 if (recipient.includes("support@")) {
-// Send auto-reply
-const msg = createMimeMessage();
+// Send auto-reply when the incoming email has a Message-ID
 const messageId = message.headers.get("Message-ID");
 if (messageId) {
+const msg = createMimeMessage();
+// Email Service populates References automatically to preserve the full thread chain
 msg.setHeader("In-Reply-To", messageId);
-msg.setHeader("References", messageId);
-}
 msg.setSender({
 name: "Support Team",
 addr: `support@${YOUR_DOMAIN}`,
@@ -164,6 +170,7 @@ msg.asRaw(),
 );
 
 await message.reply(replyMessage);
+}
 
 // Forward to support team
 await message.forward(FORWARD_TO_EMAIL);
@@ -179,7 +186,11 @@ Before deploying, update the constants at the top of the file:
 
 - YOUR_DOMAIN: Your verified domain from the Cloudflare dashboard
 
-- FORWARD_TO_EMAIL: The email address where you want to receive forwarded emails
+- FORWARD_TO_EMAIL: A verified destination address on your Cloudflare account
+
+Calls to message.forward() fail if FORWARD_TO_EMAIL is not verified on your account. To add and verify an address, refer to Add a destination address.
+
+To simulate incoming email before deploying, test your Email Routing Worker locally.
 
 Deploy your Worker:
 

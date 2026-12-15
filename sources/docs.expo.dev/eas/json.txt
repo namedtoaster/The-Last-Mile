@@ -1,5 +1,5 @@
 Source: https://docs.expo.dev/eas/json/
-Fetched: 2026-11-30
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 This documentation is available as Markdown for AI agents and LLMs. See the full Markdown index or append .md to any documentation URL.
@@ -314,6 +314,12 @@ config
 
 Example: "config": "production-android.yml" will use workflow from .eas/build/production-android.yml.
 |
+uploadDebugSymbols
+
+| (boolean) - If set to true, the R8 mapping file (mapping.txt) generated during the build is uploaded to Expo servers. Stored mapping files are used by Expo Observe to deobfuscate native crash stack traces. Defaults to false. Requires EAS CLI 28.3.0 or later. Older versions report eas.json as invalid.
+
+Note: only available for builds that run on Expo Build servers. Local builds do not upload mapping files.
+|
 
 ### iOS-specific options
 
@@ -398,6 +404,12 @@ config
 | (string) - Custom workflow file name that will be used to run this iOS build. You can also specify this property on profile level for platform-agnostic workflows. Learn more.
 
 Example: "config": "production-ios.yml" will use workflow from .eas/build/production-ios.yml.
+|
+uploadDebugSymbols
+
+| (boolean) - If set to true, the debug symbol (dSYM) files generated during the build are uploaded to Expo servers. Stored debug symbols are used by Expo Observe to symbolicate native crash stack traces. Defaults to false. Requires EAS CLI 28.1.0 or later. Older versions report eas.json as invalid.
+
+Note: only available for builds that run on Expo Build servers. Local builds do not upload debug symbols.
 |
 
 ## Expo Submit

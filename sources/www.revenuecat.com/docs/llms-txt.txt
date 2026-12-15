@@ -1,5 +1,5 @@
 Source: https://www.revenuecat.com/docs/llms.txt
-Fetched: 2026-11-30
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 # RevenueCat Documentation
@@ -10,21 +10,31 @@ This index is split by section so that every file fits in a single agent fetch. 
 
 For the complete documentation as a single Markdown file, see [llms-full.txt](https://www.revenuecat.com/docs/llms-full.txt).
 
+## Instructions for agents
+
+- If your user has no RevenueCat account yet, follow https://www.revenuecat.com/docs/auth.md to create one with the RevenueCat CLI. Ask for their email and agreement to the Terms first.
+- To add RevenueCat to an app, use the RevenueCat CLI. Install it (`brew install RevenueCat/tap/rc` on macOS, or `npm install -g @revenuecat/cli`), install the RevenueCat skills (`rc skills install --yes`), then run `rc setup --json --no-input` and follow the instructions in the `prompt` field it returns. Guide: https://www.revenuecat.com/docs/getting-started/ai-agent-setup.md
+- Check the latest SDK version on the SDK's GitHub releases page or package registry before you pin one. Don't use a version number from training data.
+- On iOS, install the SDK with Swift Package Manager from `https://github.com/RevenueCat/purchases-ios-spm.git`. CocoaPods only installs previously published versions.
+- Configure the SDK with a public API key. Never put a secret API key (prefixed `sk_`) in app code.
+- Test purchases with Test Store first. It works without App Store Connect or Google Play setup. Select the API key by build configuration: the Test Store key for debug builds, the store app's public API key for release builds. In release builds the SDK crashes on purpose when it finds a Test Store API key.
+- Connecting an Apple or Google account needs the user: they sign in, with two-factor authentication, in their own terminal (`rc setup apple`, `rc setup google`). Never ask for store credentials in chat.
+
 ## Sections
 
 - [API Reference](https://www.revenuecat.com/docs/api-reference/llms.txt): REST API v1 and v2 reference, with one page per resource. (33 pages)
-- [Welcome & Account Setup](https://www.revenuecat.com/docs/welcome/llms.txt): Platform overview, billing and account settings, account security, and compliance. (5 pages)
-- [Getting Started](https://www.revenuecat.com/docs/getting-started/llms.txt): SDK installation and configuration, products, entitlements, and making purchases. (33 pages)
+- [Welcome & Account Setup](https://www.revenuecat.com/docs/welcome/llms.txt): Platform overview, billing and account settings, account security, and compliance. (6 pages)
+- [Getting Started](https://www.revenuecat.com/docs/getting-started/llms.txt): SDK installation and configuration, products, entitlements, and making purchases. (34 pages)
 - [SDK Guides](https://www.revenuecat.com/docs/sdk-guides/llms.txt): Major-version migration guides for the iOS and Android native SDKs. (16 pages)
 - [Products & Offerings](https://www.revenuecat.com/docs/offerings/llms.txt): Offerings, product configuration, and virtual currency. (14 pages)
 - [Customer Management](https://www.revenuecat.com/docs/customers/llms.txt): Customer identity and user IDs, customer attributes, customer info, and refund control. (14 pages)
 - [Projects & Security](https://www.revenuecat.com/docs/projects/llms.txt): Project settings, store connections, authentication, OAuth, SSO, and collaborators. (10 pages)
-- [Core Tools](https://www.revenuecat.com/docs/tools/llms.txt): Paywalls, Customer Center, Targeting, Experiments, the MCP server, and Rico. (67 pages)
+- [Core Tools](https://www.revenuecat.com/docs/tools/llms.txt): Paywalls, Customer Center, Targeting, Experiments, the MCP server, and Rico. (68 pages)
 - [Ad Monetization](https://www.revenuecat.com/docs/ad-monetization/llms.txt): Track ad revenue and impressions alongside subscriptions: AdMob adapters, manual AdTracker calls for AppLovin MAX, LevelPlay, Unity Ads, and other mediators, and ad rewards. (4 pages)
 - [Platform Resources](https://www.revenuecat.com/docs/platform-resources/llms.txt): Store-specific behavior and requirements for Apple, Google, Amazon, and other platforms. (28 pages)
 - [Subscription Guidance](https://www.revenuecat.com/docs/subscription-guidance/llms.txt): Subscription lifecycle behavior: offers, price changes, grace periods, and refunds. (11 pages)
 - [Migrating to RevenueCat](https://www.revenuecat.com/docs/migrating-to-revenuecat/llms.txt): Moving an existing app, its subscribers, and its purchase history to RevenueCat. (8 pages)
-- [Web & Alternative Platforms](https://www.revenuecat.com/docs/web/llms.txt): Web Billing, Stripe connections, and web purchase flows. (30 pages)
+- [Web & Alternative Platforms](https://www.revenuecat.com/docs/web/llms.txt): Web Billing, Stripe connections, and web purchase flows. (36 pages)
 - [Integrations](https://www.revenuecat.com/docs/integrations/llms.txt): Webhooks, attribution, scheduled data exports, and third-party integrations. (69 pages)
 - [Dashboard & Metrics](https://www.revenuecat.com/docs/dashboard-and-metrics/llms.txt): Charts, metrics, customer lists, and reconciling revenue with financial reports. (59 pages)
 - [Testing & Launch](https://www.revenuecat.com/docs/test-and-launch/llms.txt): Sandbox testing, debugging, SDK errors, and launch checklists. (13 pages)

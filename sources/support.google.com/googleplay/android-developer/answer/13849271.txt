@@ -1,15 +1,15 @@
 Source: https://support.google.com/googleplay/android-developer/answer/13849271
-Fetched: 2026-10-19
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 # Provide information for the Financial features declaration
-Developers are required to complete the Financial features declaration on the App content page (Policy and programs > App content) in Play Console by August 31, 2023. This article provides an overview of the Financial features declaration requirements and guidance for completing the form.
+Developers are required to complete the Financial features declaration on the App content page (Monitor and improve > Policy and programs > App content) in Play Console by August 31, 2023. This article provides an overview of the Financial features declaration requirements and guidance for completing the form.
 
 ## Overview
 
 In July, we announced an update to our Financial Services policy that applies to a large number of apps on Google Play. As part of this update, we added new requirements to help promote trust in the Google Play ecosystem by keeping Google Play secure for users and safeguard legitimate businesses.
 
-Under these new requirements, developers must complete the Financial features declaration on the App content page (Policy and programs > App content) in Play Console before this date. Personal loan apps must also provide a copy of any licenses or documentation required to operate in specific countries/regions, as outlined in the Financial Services policy.
+Under these new requirements, developers must complete the Financial features declaration on the App content page (Monitor and improve > Policy and programs > App content) in Play Console before this date. Personal loan apps must also provide a copy of any licenses or documentation required to operate in specific countries/regions, as outlined in the Financial Services policy.
 
 Going forward, we’re collecting these documents in Play Console to provide a more seamless experience for developers, ensuring developers learn about these requirements before releasing an app on Google Play, and to enable us to run these documents through a new, streamlined security process.
 
@@ -89,13 +89,13 @@ If your app targets any of the countries/regions where Google Play’s Financial
 
 In July, we announced an update to our Financial Services policy that applies to a large number of apps on Google Play. As part of this update, we added new requirements to help promote trust in the Google Play ecosystem by keeping Google Play secure for users and safeguard legitimate businesses.
 
-Under these new requirements, from August 31, 2023, developers must complete the Financial features declaration on the App content page (Policy and programs > App content) in Play Console before this date. Personal loan apps must also provide a copy of any licenses or documentation required to operate in specific countries/regions, as outlined in the Financial Services policy.
+Under these new requirements, from August 31, 2023, developers must complete the Financial features declaration on the App content page (Monitor and improve > Policy and programs > App content) in Play Console before this date. Personal loan apps must also provide a copy of any licenses or documentation required to operate in specific countries/regions, as outlined in the Financial Services policy.
 
 Going forward, we’re collecting these documents in Play Console to provide a more seamless experience for developers, ensuring developers learn about these requirements before releasing an app on Google Play, and to enable us to run these documents through a new, streamlined security process.
 
 When you're ready to start, here's how you complete and submit your Financial features declaration in Play Console:
 
-- Open Play Console and go to the App content page (Policy and programs > App content).
+- Open Play Console and go to the App content page (Monitor and improve > Policy and programs > App content).
 
 - Under "Financial features," select Start.
 
@@ -109,7 +109,7 @@ When you're ready to start, here's how you complete and submit your Financial fe
 
 After you complete and submit the Financial features declaration, the information that you provided will be reviewed by Google as part of the app review process.
 
-Until August 31, 2023, you can temporarily proceed to publish app updates regardless of whether we find issues with the information that you've disclosed. If there are no issues, your app will be approved and you won't need to do anything. If there are issues, you will need to resolve these before August 31, 2023.We will also send the developer account owner an email, a notification in Play Console, and show this information on the Policy status (Policy and programs > Policy status) page.
+Until August 31, 2023, you can temporarily proceed to publish app updates regardless of whether we find issues with the information that you've disclosed. If there are no issues, your app will be approved and you won't need to do anything. If there are issues, you will need to resolve these before August 31, 2023.We will also send the developer account owner an email, a notification in Play Console, and show this information on the Policy status (Monitor and improve > Policy and programs > Policy status) page.
 
 After August 31, 2023, all apps will be required to have completed an accurate Financial features declaration that discloses the financial features their app uses (including apps that do not offer any financial features to their users).
 

@@ -1,10 +1,24 @@
 Source: https://www.revenuecat.com/docs/getting-started/quickstart
-Fetched: 2026-11-09
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 On this page
 AI agents: the complete RevenueCat documentation index is available at llms.txt. A Markdown version of this page is available at this URL.
 This guide shows you how to get up and running with subscriptions and the RevenueCat SDK with only a few lines of code.
+
+Install with AI
+Paste this prompt into your coding agent, such as Claude Code, Codex, or Grok Build (Cursor). The agent sets up your RevenueCat project, Test Store products, a paywall, and the SDK, then hands you a test purchase to confirm. Prefer to do it by hand? The steps are below.
+Add RevenueCat in-app subscriptions to this app.
+
+1. Install the RevenueCat CLI: `brew install RevenueCat/tap/rc` on macOS, or `npm install -g @revenuecat/cli`.
+2. Install the RevenueCat skills: `rc skills install --yes`.
+3. Run `rc setup --json --no-input` and follow the instructions in the `prompt` field it returns.
+
+Setup guide for agents: https://www.revenuecat.com/docs/getting-started/ai-agent-setup.md
+Ask me before you accept terms for me or need my Apple or Google account.
+Copy
+Or run this in your app's directory to pick an installed agent and start it with the same setup:npx @revenuecat/cli setupCopy
+See what the agent does and the steps only you can take.
 
 ## Prerequisites​
 
@@ -753,7 +767,7 @@ public override void PurchaserInfoReceived(Purchases.PurchaserInfo purchaserInfo
 }
 
 📘Delegate method
-RevenueCat does not push CustomerInfo updates to your app; updates only happen when the SDK makes an outbound network request to RevenueCat.
+RevenueCat does not push CustomerInfo updates to your app; updates only happen when the SDK makes an outbound network request to RevenueCat. The one exception is the expiration of a Granted Entitlement.
 Depending on your app, it may be sufficient to ignore the delegate and handle changes to customer information the next time your app is launched or in the completion blocks of the SDK methods.
 
 ## 8. Restore purchases​

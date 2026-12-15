@@ -1,5 +1,5 @@
 Source: https://www.revenuecat.com/docs/getting-started/displaying-products
-Fetched: 2026-11-09
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 On this page
@@ -1037,6 +1037,9 @@ displayProduct(product);
 }
 
 Show more
+
+⚠️A product's introductory offer doesn't mean the customer is eligible for it
+On iOS, introductoryDiscount describes the free trial or introductory price set up in App Store Connect, for every customer. A customer who already used it pays full price at checkout. Show trial terms only when checkTrialOrIntroDiscountEligibility returns .eligible.
 
 ## Choosing which Offering to display​
 

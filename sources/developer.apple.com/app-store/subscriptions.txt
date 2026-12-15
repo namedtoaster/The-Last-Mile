@@ -1,5 +1,5 @@
 Source: https://developer.apple.com/app-store/subscriptions/
-Fetched: 2026-10-26
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 Win-back offers are now available
@@ -8,7 +8,11 @@ Offer codes now available for macOS
 
 ## What’s New
 
-Offer subscribers more affordable options with a new payment option: monthly subscriptions with a 12-month commitment.
+- Multiseat purchases: expand your subscription’s reach to organizations that use Apple Business and Apple School Manager. Use this to also allow teams, a group of collaborators, or a small business to purchase multiple seats at once through the App Store.
+
+- Monthly subscriptions with a 12-month commitment: Give subscribers more affordable options with this new payment option.
+
+- Retention messages: Re-engage subscribers at the point of cancellation.
 
 ## Overview
 

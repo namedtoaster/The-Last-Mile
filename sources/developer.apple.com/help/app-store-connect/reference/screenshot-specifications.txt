@@ -1,10 +1,10 @@
 Source: https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications
-Fetched: 2026-11-09
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 # Screenshot specifications
 
-You must include at least one screenshot and can upload up to 10 screenshots per device size in .jpeg, .jpg, or .png formats, with the following specifications. All screenshots must adhere to the App Store Review Guidelines before you submit them for review.
+You must include at least one screenshot and can upload up to 10 screenshots per device size in .jpeg, .jpg, or .png formats, with the following specifications. All screenshots must adhere to the App Store Review Guidelines before you submit them for review. Learn more about content requirements in Guideline 2.3.3 - Show your app in use with screenshots
 
 ## Required device sizes
 
@@ -14,7 +14,7 @@ iPhone: At least one screenshot for iPhone with Dynamic Island (medium display).
 
 iPad (if your app supports iPadOS): At least one screenshot for iPad 13-inch display.
 
-Learn best practices for creating screenshots.
+Learn best practices for creating screenshots
 
 ## Display scaling
 
@@ -619,5 +619,6 @@ Note
 You must use the same screenshot size for Apple Watch consistently across all localizations for the app
 
 Related
+App Review Help
 Manage your App Store assets
 App Store asset best practices and resources

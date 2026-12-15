@@ -1,5 +1,5 @@
 Source: https://docs.flutter.dev/deployment/android
-Fetched: 2026-11-30
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 To test an app, you can use flutter run at the command line,
@@ -33,7 +33,7 @@ This guide explains how to perform the following tasks:
 
 - Android release FAQ
 
-infoNote
+Note
 
 Throughout this page, [project] refers to
 the directory that contains your application.
@@ -92,8 +92,6 @@ implementation("com.google.android.material:material:<version>")
 // ...
 }
 
-content_copy
-
 groovy
 dependencies {
 // ...
@@ -101,21 +99,15 @@ implementation 'com.google.android.material:material:<version>'
 // ...
 }
 
-content_copy
-
 To find out the latest version, visit Google Maven.
 
 Set the light theme in <my-app>/android/app/src/main/res/values/styles.xml:
 xml<style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
 <style name="NormalTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
 
-content_copy
-
 Set the dark theme in <my-app>/android/app/src/main/res/values-night/styles.xml:
 xml<style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
 <style name="NormalTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-
-content_copy
 
 ## Sign the app
 
@@ -146,21 +138,17 @@ On macOS or Linux, use the following command:
 keytool -genkey -v -keystore ~/upload-keystore.jks -keyalg RSA \
 -storetype JKS -keysize 2048 -validity 10000 -alias upload
 
-content_copy
-
 On Windows, use the following command in PowerShell:
 keytool -genkey -v -keystore $env:USERPROFILE\upload-keystore.jks `
 -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 `
 -alias upload
-
-content_copy
 
 This command stores the upload-keystore.jks file in your home
 directory. If you want to store it elsewhere, change
 the argument you pass to the -keystore parameter.
 However, keep the keystore file private;
 don't check it into public source control!
-infoNote
+Note
 
 - The keytool command might not be in your path—it's
 part of Java, which is installed as part of Android Studio.
@@ -190,17 +178,15 @@ keyPassword=<password-from-previous-step>
 keyAlias=upload
 storeFile=<keystore-file-location>
 
-content_copy
-
 The storeFile might be located at
 /Users/<user name>/upload-keystore.jks on macOS
 or C:\\Users\\<user name>\\upload-keystore.jks on Windows.
 
-infoNote
+Note
 
 The Windows path to keystore.jks must be specified with double backslashes: \\.
 
-warningWarning
+Warning
 
 Keep the key.properties file private;
 don't check it into public source control.
@@ -242,8 +228,6 @@ android {
 ...
 }
 
-content_copy
-
 [project]/android/app/build.gradle
 
 groovy
@@ -263,8 +247,6 @@ keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 android {
 ...
 }
-
-content_copy
 
 Add the signing configuration before the buildTypes property block
 inside the android property block:
@@ -301,8 +283,6 @@ signingConfig = signingConfigs.getByName("release")
 ...
 }
 
-content_copy
-
 [project]/android/app/build.gradle
 
 groovy
@@ -329,11 +309,9 @@ signingConfig = signingConfigs.release
 ...
 }
 
-content_copy
-
 Flutter now signs all release builds.
 
-infoNote
+Note
 
 You might need to run flutter clean after changing the Gradle file.
 This prevents cached builds from affecting the signing process.
@@ -373,7 +351,7 @@ It's enabled by default when you build a release APK or AAB.
 To disable R8, pass the --no-shrink flag to
 flutter build apk or flutter build appbundle.
 
-infoNote
+Note
 
 Obfuscation and minification can considerably extend
 the compile time of an Android application.
@@ -409,8 +387,6 @@ android:label="[project]"
 ...
 <uses-permission android:name="android.permission.INTERNET"/>
 </manifest>
-
-content_copy
 
 Verify the following values:
 
@@ -477,14 +453,11 @@ buildTypes {
 }
 }
 
-content_copy
-
 ### Application ID
 
 # The applicationId is the unique identifier for your app on the Google Play Store
 and on developers' devices.
 
-feedback
 Important
 
 Review the applicationId in defaultConfig and ensure it is unique.
@@ -546,7 +519,7 @@ publishing to the Play Store.
 - App bundle (preferred)
 - APK
 
-infoNote
+Note
 
 The Google Play Store prefers the app bundle format.
 To learn about Android App Bundles, visit
@@ -676,8 +649,6 @@ and update the following line:
 yaml
 version: 1.0.0+1
 
-content_copy
-
 The version number is three numbers separated by dots,
 such as 1.0.0 in the preceding example,
 followed by an optional build number,
@@ -755,16 +726,12 @@ tool and list the files:
 sh
 apkanalyzer files list --files-only <SOME-APK>
 
-content_copy
-
 Then look for a file in /lib/<ARCH>/libflutter.so.
 
 For example, the following should return a number greater than 0:
 
 sh
 apkanalyzer files list some-flutter-app.apk | grep flutter.so | wc -l
-
-content_copy
 
 Why this works
 
@@ -790,8 +757,6 @@ returns the following output:
 android:name="flutterEmbedding"
 android:value="2" />
 
-content_copy
-
 Why this works
 
 Flutter's v2 Android embedding sets flutterEmbedding to 2.
@@ -813,9 +778,6 @@ on a device and let it scan local apps.
 -->
 
 Was this page's content helpful?
-
-thumb_up
-thumb_down
 
 Unless stated otherwise, the documentation on this site reflects Flutter 3.50. Page last updated on 2026-11-25.
 View source

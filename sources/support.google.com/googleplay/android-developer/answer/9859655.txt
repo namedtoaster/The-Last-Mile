@@ -1,5 +1,5 @@
 Source: https://support.google.com/googleplay/android-developer/answer/9859655
-Fetched: 2026-10-26
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 # Content rating requirements for apps, games, and the ads served on both
@@ -98,7 +98,7 @@ Make sure to provide accurate responses to the content rating questionnaire. If 
 
 Follow these steps to take the rating questionnaire. It’s critical to provide complete and accurate responses to every question.
 
-- Open Google Play Console and go to the App content page (Policy > App content).
+- Open Google Play Console and go to the App content page (Monitor and improve > Policy and programs > App content).
 
 - Click Start.
 

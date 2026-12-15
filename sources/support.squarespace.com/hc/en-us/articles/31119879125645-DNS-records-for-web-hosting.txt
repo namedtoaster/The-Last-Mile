@@ -1,8 +1,8 @@
 Source: https://support.squarespace.com/hc/en-us/articles/31119879125645-DNS-records-for-web-hosting
-Fetched: 2026-11-23
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
-## Sections
+Last updated December 07, 2026 16:17
 
 #### Add your web hosting resource records.
 This guide explains how to add A, AAAA, ALIAS and CNAME records to a Squarespace-managed domain, or a third-party domain connected to a Squarespace website via Nameserver Connect.
@@ -70,7 +70,7 @@ To add an ALIAS record:
 
 - Click DNS Settings.
 
-- Scrol down to Custom Records.
+- Scroll down to Custom Records.
 
 - Click Add record.
 
@@ -149,8 +149,8 @@ To remove your Squarespace default records:
 
 - In the pop-up window, click Delete to confirm.
 
-## Connect your domain to a cloud platform
-Netlify, Railway, and Vercel provide everything you need to build, host, and scale web applications, without managing servers or complex infrastructure. To connect your domain to one, use the DNS preset. It automatically adds the A record and CNAME your domain needs to complete the connection. Follow Netlify, Railway, or Vercel's instructions to finish the setup on their end.
+## Use DNS presets to connect your domain to a cloud platform or website builder
+These services provide everything you need to build, host, and scale web applications, without managing servers or complex infrastructure. To connect your domain to one, use the DNS preset. It automatically adds the A record and CNAME your domain needs to complete the connection.
 To add the DNS preset:
 
 - Open your domains dashboard.
@@ -163,19 +163,30 @@ To add the DNS preset:
 
 - Enter your current password, or if you have two-factor authentication (2FA) enabled, reauthenticate your account using your 2FA method and click Continue.
 
-- Select Netlify, Railway, or Vercel.
+- Select your preset.
 
 - Click Confirm.
+
+Follow their instructions to finish the setup on their end:
+
+- Framer
+
+- GitHub Pages
+
+- Lovable
+
+- Netlify
+
+- Railway
+
+- Vercel
+
+- Webflow
 
 ## Troubleshooting
 For help resolving DNS record issues, visit Troubleshooting issues with DNS records.
 
-Was this article helpful?
-
-Yes
-No
-
-72 out of 188 found this helpful
+## Related Guides
 
 ## Related articles
 
@@ -183,7 +194,7 @@ Edit your domain's DNS records
 
 Point a Squarespace domain to another site
 
-Nameserver connect vs. DNS connect
+Connect your domain using Nameserver connect vs. DNS connect
 
 Add a third-party email preset
 

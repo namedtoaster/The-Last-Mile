@@ -1,5 +1,5 @@
 Source: https://docs.fastlane.tools/actions/supply/
-Fetched: 2026-11-30
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 - Docs &raquo;
@@ -267,6 +267,17 @@ Because the release is no longer looked up, the version code is not checked agai
 Before performing a new APK upload you may want to check existing track version codes or release names, or you may simply want to provide an informational lane that displays the currently promoted version codes or release name for the production track. You can use the google_play_track_version_codes action to retrieve existing version codes for a package and track. You can use the google_play_track_release_names action to retrieve existing release names for a package and track.
 For more information, see the fastlane action google_play_track_version_codes and fastlane action google_play_track_release_names help output.
 
+## Raw API requests
+
+fastlane supply api sends one Google Play Developer API request and prints Google's JSON response on stdout, including endpoints supply has no command for:
+
+fastlane supply api GET /androidpublisher/v3/applications/com.example/reviews --paginate --json_key key.json
+fastlane supply api POST /androidpublisher/v3/applications/com.example/edits --json_key key.json
+fastlane supply api DELETE /androidpublisher/v3/applications/com.example/edits/EDIT_ID --yes --json_key key.json
+fastlane supply api GET /androidpublisher/v3/applications/com.example/edits/{edit}/tracks/production --edit --json_key key.json
+
+Credentials come from --json_key, --json_key_data, SUPPLY_JSON_KEY(_DATA), else Application Default Credentials. --paginate follows the next page token and prints all pages as one response. DELETE needs --yes. --edit (edit: true in a lane) opens an edit, sends the request with its id in place of {edit}, and deletes the edit afterwards, also when the request fails: use it to read what only an edit shows, such as each release of a track with its status and rollout fraction. Nothing done in that edit is committed. In a lane, a block sends several requests in one edit, with paths relative to it: google_play_api(path: ".../edits/{edit}", edit: true) do |edit| edit.get("tracks/production") end. Google allows one open edit per account: opening it discards any other edit the same credentials have open, such as an upload running at the same time. File uploads (APK, AAB, images) are not supported; use supply's own options for those.
+
 ## Parallel uploads
 
 By default supply will spawn 10 threads to upload the metadata concurrently (images, screenshots, texts). If you want to change this, set either DELIVER_NUMBER_OF_THREADS or FL_NUMBER_OF_THREADS environment variable to any value between 1 and 10.
@@ -320,7 +331,7 @@ android |
 Author |
 @KrauseFx |
 
-## 2 Examples
+## Examples
 
 upload_to_play_store
 
@@ -330,170 +341,217 @@ supply # alias for "upload_to_play_store"
 
 Key |
 Description |
+Env Var(s) |
 Default |
 
 package_name |
 The package name of the application to use |
+SUPPLY_PACKAGE_NAME |
 * |
 
 version_name |
 Version name (used when uploading new apks/aabs) - defaults to 'versionName' in build.gradle or AndroidManifest.xml |
+SUPPLY_VERSION_NAME |
 * |
 
 version_code |
 The versionCode for which to download the generated APK |
+SUPPLY_VERSION_CODE |
 * |
 
 release_status |
 Release status (used when uploading new apks/aabs) - valid values are completed, draft, halted, inProgress |
+SUPPLY_RELEASE_STATUS |
 * |
 
 track |
 The track of the application to use. The default available tracks are: production, beta, alpha, internal |
+SUPPLY_TRACK |
 production |
 
 rollout |
 The percentage of the user fraction when uploading to the rollout track (setting to 1 will complete the rollout) |
 |
+|
 
 metadata_path |
 Path to the directory containing the metadata files |
+SUPPLY_METADATA_PATH |
 * |
 
 key |
 DEPRECATED! Use --json_key instead - The p12 File used to authenticate with Google |
+SUPPLY_KEY |
 * |
 
 issuer |
 DEPRECATED! Use --json_key instead - The issuer of the p12 file (email address of the service account) |
+SUPPLY_ISSUER |
 * |
 
 json_key |
 The path to a Google credentials JSON file (Application Default, Workload Identity, or Service Account), used to authenticate with Google |
+SUPPLY_JSON_KEY |
 * |
 
 json_key_data |
 The raw content of a Google credentials JSON file (Application Default, Workload Identity, or Service Account), used to authenticate with Google |
+SUPPLY_JSON_KEY_DATA |
 * |
 
 apk |
 Path to the APK file to upload |
+SUPPLY_APK |
 * |
 
 apk_paths |
 An array of paths to APK files to upload |
+SUPPLY_APK_PATHS |
 |
 
 aab |
 Path to the AAB file to upload |
+SUPPLY_AAB |
 * |
 
 aab_paths |
 An array of paths to AAB files to upload |
+SUPPLY_AAB_PATHS |
 |
 
 skip_upload_apk |
 Whether to skip uploading APK |
+SUPPLY_SKIP_UPLOAD_APK |
 false |
 
 skip_upload_aab |
 Whether to skip uploading AAB |
+SUPPLY_SKIP_UPLOAD_AAB |
 false |
 
 skip_upload_metadata |
 Whether to skip uploading metadata, changelogs not included |
+SUPPLY_SKIP_UPLOAD_METADATA |
 false |
 
 skip_upload_changelogs |
 Whether to skip uploading changelogs |
+SUPPLY_SKIP_UPLOAD_CHANGELOGS |
 false |
 
 skip_upload_images |
 Whether to skip uploading images, screenshots not included |
+SUPPLY_SKIP_UPLOAD_IMAGES |
 false |
 
 skip_upload_screenshots |
 Whether to skip uploading SCREENSHOTS |
+SUPPLY_SKIP_UPLOAD_SCREENSHOTS |
 false |
 
 sync_image_upload |
 Whether to use sha256 comparison to skip upload of images and screenshots that are already in Play Store |
+SUPPLY_SYNC_IMAGE_UPLOAD |
 false |
+
+clear_missing_screenshot_types |
+Screenshot types to delete from Google Play for a language that has no local screenshots of that type (phoneScreenshots, sevenInchScreenshots, tenInchScreenshots, tvScreenshots, wearScreenshots) |
+SUPPLY_CLEAR_MISSING_SCREENSHOT_TYPES |
+|
 
 track_promote_to |
 The track to promote to. The default available tracks are: production, beta, alpha, internal |
+SUPPLY_TRACK_PROMOTE_TO |
 |
 
 track_promote_release_status |
 Promoted track release status (used when promoting a track) - valid values are completed, draft, halted, inProgress |
+SUPPLY_TRACK_PROMOTE_RELEASE_STATUS |
 completed |
 
 track_promote_force |
 Force the promotion of a version code that is no longer returned for the source track (:version_code and :version_name are required) |
+SUPPLY_TRACK_PROMOTE_FORCE |
 false |
 
 validate_only |
 Only validate changes with Google Play rather than actually publish |
+SUPPLY_VALIDATE_ONLY |
 false |
 
 mapping |
 Path to the mapping file to upload (mapping.txt or native-debug-symbols.zip alike) |
+SUPPLY_MAPPING |
 |
 
 mapping_paths |
 An array of paths to mapping files to upload (mapping.txt or native-debug-symbols.zip alike) |
+SUPPLY_MAPPING_PATHS |
 |
 
 root_url |
 Root URL for the Google Play API. The provided URL will be used for API calls in place of https://www.googleapis.com/ |
+SUPPLY_ROOT_URL |
 |
 
 check_superseded_tracks |
 DEPRECATED! Google Play does this automatically now - Check the other tracks for superseded versions and disable them |
+SUPPLY_CHECK_SUPERSEDED_TRACKS |
 false |
 
 timeout |
 Timeout for read, open, and send (in seconds) |
+SUPPLY_TIMEOUT |
 300 |
 
 deactivate_on_promote |
 DEPRECATED! Google Play does this automatically now - When promoting to a new track, deactivate the binary in the origin track |
+SUPPLY_DEACTIVATE_ON_PROMOTE |
 true |
 
 version_codes_to_retain |
 An array of version codes to retain when publishing a new APK |
 |
+|
 
 changes_not_sent_for_review |
 Indicates that the changes in this edit will not be reviewed until they are explicitly sent for review from the Google Play Console UI |
+SUPPLY_CHANGES_NOT_SENT_FOR_REVIEW |
 false |
 
 rescue_changes_not_sent_for_review |
 Catches changes_not_sent_for_review errors when an edit is committed and retries with the configuration that the error message recommended |
+SUPPLY_RESCUE_CHANGES_NOT_SENT_FOR_REVIEW |
 true |
 
 in_app_update_priority |
 In-app update priority for all the newly added apks in the release. Can take values between [0,5] |
+SUPPLY_IN_APP_UPDATE_PRIORITY |
 |
 
 obb_main_references_version |
 References version of 'main' expansion file |
+SUPPLY_OBB_MAIN_REFERENCES_VERSION |
 |
 
 obb_main_file_size |
 Size of 'main' expansion file in bytes |
+SUPPLY_OBB_MAIN_FILE SIZE |
 |
 
 obb_patch_references_version |
 References version of 'patch' expansion file |
+SUPPLY_OBB_PATCH_REFERENCES_VERSION |
 |
 
 obb_patch_file_size |
 Size of 'patch' expansion file in bytes |
+SUPPLY_OBB_PATCH_FILE SIZE |
 |
 
 ack_bundle_installation_warning |
 Must be set to true if the bundle installation may trigger a warning on user devices (e.g can only be downloaded over wifi). Typically this is required for bundles over 150MB |
+ACK_BUNDLE_INSTALLATION_WARNING |
 false |
 
 * = default value is dependent on the user's system

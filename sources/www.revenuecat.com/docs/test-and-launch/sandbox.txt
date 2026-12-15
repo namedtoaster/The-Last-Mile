@@ -1,5 +1,5 @@
 Source: https://www.revenuecat.com/docs/test-and-launch/sandbox
-Fetched: 2026-11-30
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 On this page
@@ -104,6 +104,21 @@ Before launching to production, test with your platform's sandbox environment:
 - Amazon Appstore Sandbox Testing
 
 - RevenueCat Billing Sandbox Testing
+
+## Testing entitlement access without purchasing​
+
+If you only need to check how your app reacts when a customer gains or loses access, such as showing or hiding ads, you don't need to make a purchase at all. Grant the entitlement to your test customer, then revoke it:
+
+- Open the test customer's profile in the RevenueCat dashboard.
+
+- Grant the entitlement you want to test. Your app unlocks access the next time it fetches CustomerInfo.
+
+- Remove the granted entitlement to test the locked state. Your app loses access the next time it fetches CustomerInfo.
+
+Both changes apply immediately, so you can switch between the two states as often as you need. To learn when the SDK fetches fresh CustomerInfo, see Getting subscription status.
+
+⚠️Active purchases still grant access
+Revoking a grant only removes the granted access. If the tester also has an active purchase of a product that unlocks the same entitlement, they keep access. Use a tester without an active purchase, or reset the purchase as described on the Test Store, Apple App Store, or Google Play Store testing pages.
 
 ## Viewing Non-Production Data​
 

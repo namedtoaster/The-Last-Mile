@@ -1,5 +1,5 @@
 Source: https://support.google.com/googleplay/android-developer/answer/140504
-Fetched: 2026-10-14
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 # Create and manage subscriptions
@@ -11,6 +11,8 @@ This page explains how to create and manage subscriptions in Play Console. We re
 When using Play Console, you need to separately configure and manage subscriptions, base plans, and offers in that order.
 
 ## Availability
+
+https://play.google.com/console/developers/app/subscriptions
 
 If you're in a supported location for merchant registration, you can use Google Play's billing system.
 
@@ -137,11 +139,23 @@ To create a base plan:
 
 - Account hold: Select the maximum duration before an unresolved renewal payment issue results in subscription expiration. This account hold period begins after any grace period ends. During account hold, users should not have access to subscription entitlements.
 
-By default, all auto-renewing base plans and installment plans have account hold enabled and the lengths are automatically calculated. The calculation will be 60 days minus any grace period duration. You can adjust the account hold length or disable it from the Google Play Console. Specifying a length less than the default value may reduce the number of subscriptions recovered from payment declines.
+- By default, all auto-renewing base plans and installment plans have account hold enabled and the lengths are automatically calculated. The calculation will be 60 days minus any grace period duration. You can adjust the account hold length or disable it from the Google Play Console. Specifying a length less than the default value may reduce the number of subscriptions recovered from payment declines.
 
 - Billing plan and offer changes: Choose how to apply any remaining paid days when users change offers.
 
 - Resubscribe: If active, users can repurchase an expired auto-renewing subscription in the Play Store.
+
+- Transition plan (optional): Select a target auto-renewing base plan that users automatically transition to on their renewal date when their eligibility for this base plan expires (for example, transitioning from a discounted student base plan to a standard base plan). To configure a transition plan, both base plans must meet these requirements:
+
+- Same billing period: The source base plan and target base plan must have the exact same billing period (for example, both Monthly).
+
+- Regional availability: The target base plan must be available in all regions where the source base plan is available (the target plan's regional availability must be a superset of the source plan's regions). Transition plans are not supported in Croatia (HR), India (IN), Israel (IL), South Korea (KR), or Romania (RO).
+
+- Relationship limits: A subscription can have at most 5 outgoing transition targets and at most 5 incoming transition sources.
+
+- Backwards compatibility: A source base plan with a transition target cannot be designated as the backwards-compatible base plan.
+
+- Note on target updates: If you update or remove the target base plan after activation, the change applies only to new purchases. Existing subscribers continue to transition to the target base plan that was configured when they purchased the source base plan.
 
 - (Prepaid base plan only) If you're creating a prepaid base plan, define the following:
 
@@ -432,6 +446,8 @@ For auto-renewing base plans, you can decide to end a legacy price cohort and mo
 End a legacy price cohort
 
 To end a legacy price cohort:
+
+https://play.google.com/console/developers/app/subscriptions
 
 - Open Play Console and go to the Subscriptions page (Monetize with Play > Products > Subscriptions).
 

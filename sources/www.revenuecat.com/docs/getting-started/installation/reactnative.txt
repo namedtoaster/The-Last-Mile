@@ -1,10 +1,24 @@
 Source: https://www.revenuecat.com/docs/getting-started/installation/reactnative
-Fetched: 2026-11-30
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 On this page
 AI agents: the complete RevenueCat documentation index is available at llms.txt. A Markdown version of this page is available at this URL.
 This tutorial shows you how to install the RevenueCat SDK in your React Native app. By the end, you'll have the SDK added to your project with npm or yarn, verified with a successful build, and be ready to configure the SDK.
+
+Install with AI
+Paste this prompt into your coding agent, such as Claude Code, Codex, or Grok Build (Cursor). The agent sets up your RevenueCat project, Test Store products, a paywall, and the SDK, then hands you a test purchase to confirm. Prefer to do it by hand? The steps are below.
+Add RevenueCat in-app subscriptions to this React Native app.
+
+1. Install the RevenueCat CLI: `brew install RevenueCat/tap/rc` on macOS, or `npm install -g @revenuecat/cli`.
+2. Install the RevenueCat skills: `rc skills install --yes`.
+3. Run `rc setup --json --no-input` and follow the instructions in the `prompt` field it returns.
+
+Setup guide for agents: https://www.revenuecat.com/docs/getting-started/ai-agent-setup.md
+Ask me before you accept terms for me or need my Apple or Google account.
+Copy
+Or run this in your app's directory to pick an installed agent and start it with the same setup:npx @revenuecat/cli setupCopy
+See what the agent does and the steps only you can take.
 
 ## Prerequisites​
 
@@ -30,9 +44,9 @@ npm install --save react-native-purchases react-native-purchases-ui
 
 yarn add react-native-purchases react-native-purchases-ui
 
-On iOS, install matching core and UI versions and use Swift Package Manager (SPM) for RevenueCat's native dependencies. Follow the SPM migration guide.
+On iOS, install matching core and UI versions and use Swift Package Manager (SPM) for RevenueCat's native dependencies. Starting with React Native 0.89, new Community CLI projects on macOS use SPM by default. If your project uses CocoaPods, follow the SPM migration guide.
 
-SPM support in React Native is currently experimental. If your iOS build still uses CocoaPods to install RevenueCat, use matching 11.x versions of the core and UI packages. For Expo apps, review the Expo SPM limitations before upgrading.
+SPM support is experimental in React Native 0.88. If your iOS build still uses CocoaPods to install RevenueCat, use matching 11.x versions of the core and UI packages. For Expo apps, review the Expo SPM limitations before upgrading.
 
 For SDK 11 CocoaPods builds with Xcode 27, add the post_install hook from CocoaPods builds fail with a deployment target error to your ios/Podfile.
 

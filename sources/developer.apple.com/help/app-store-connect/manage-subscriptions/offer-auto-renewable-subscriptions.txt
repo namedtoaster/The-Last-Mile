@@ -1,5 +1,5 @@
 Source: https://developer.apple.com/help/app-store-connect/manage-subscriptions/offer-auto-renewable-subscriptions
-Fetched: 2026-10-14
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 # Offer auto-renewable subscriptions
@@ -38,7 +38,7 @@ Required role: Account Holder, Admin, App Manager, Developer, or Marketing. View
 
 ### Create a subscription group
 
-To offer subscriptions within your app, you must first create a subscription group in App Store Connect. When you create subscription products, you'll be able to add these products to the subscriptions group. Before creating subscriptions, ensure that you understand the right subscription setup for your business model. Learn about offering subscriptions.
+To offer subscriptions within your app, you must first create a subscription group in App Store Connect. When you create subscription products, you'll be able to add these products to the subscriptions group. Before creating subscriptions, ensure that you understand the right subscription setup for your business model. Learn about offering subscriptions
 
 In the sidebar, under Monetization, click Subscriptions.
 

@@ -1,5 +1,5 @@
 Source: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
-Fetched: 2026-11-16
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 In this article
@@ -8,7 +8,7 @@ In this article
 
 You can set up or update certain DNS records and your repository settings to point the default domain for your GitHub Pages site to a custom domain.
 
-Copy markdown
+Copy markdownCopy markdownUse with any LLMView as Markdown (opens in new tab)Open page in another tabAsk Copilot (opens in new tab)Open directly in Copilot Chat
 
 ## Who can use this feature?
 

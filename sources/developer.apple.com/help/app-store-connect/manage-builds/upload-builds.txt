@@ -1,5 +1,5 @@
 Source: https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds
-Fetched: 2026-10-26
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 # Upload builds
@@ -16,7 +16,7 @@ You can also create and upload your build using Xcode Cloud. Xcode Cloud lets yo
 
 You also have the option to upload assets that are managed separately from a build by using Apple-Hosted Background Assets. Learn more.
 
-Learn about upcoming upload requirements.
+Learn about upcoming upload requirements
 
 ## Upload your app binary files with Xcode
 
@@ -100,9 +100,9 @@ Upload for all target types is supported for Transporter and altool.
 
 The App Store Connect API is a REST API that enables the automation of actions you take in App Store Connect.
 
-Calls to the API require JSON Web Tokens (JWT) for authorization; you obtain keys to create the tokens from your organization’s App Store Connect account. Learn how to create API keys to sign JWT.
+Calls to the API require JSON Web Tokens (JWT) for authorization; you obtain keys to create the tokens from your organization’s App Store Connect account. Learn how to create API keys to sign JWT
 
-You can upload your app binary with the App Store Connect API. Learn more.
+You can upload your app binary with the App Store Connect API. Learn more
 
 ### Upload your app binary files with altool
 
@@ -112,7 +112,7 @@ $ xcrun altool --validate-app -f file -t platform -u username [-p password] [--o
 
 $ xcrun altool --upload-app -f file -t platform -u username [-p password] [--output-format xml]
 
-Learn more about using altool.
+Learn more about using altool
 
 ### Upload your app binary files with Transporter
 
@@ -120,7 +120,7 @@ Transporter is a macOS app that provides a simple and easy way to upload an app 
 
 You can download the latest version of Transporter on the Mac App Store.
 
-Learn more about Transporter Help.
+Learn more about Transporter Help
 
 Related
 View builds and metadata

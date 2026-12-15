@@ -1,5 +1,5 @@
 Source: https://developer.android.com/build/building-cmdline
-Fetched: 2026-11-16
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 Android Developers
@@ -417,7 +417,7 @@ Note: To learn more about how the JSON maps to the protobuf format, read
 JSON Mapping.
 However, that information is more advanced than what is required for this page.
 For example, you can control which categories of configuration APKs to enable or
-disable. The following example of an BundleConfig.json file disables
+disable. The following example of a BundleConfig.json file disables
 configuration APKs that each target a different language (that is,
 resources for all languages are included in their respective base or
 feature APKs):
@@ -473,7 +473,7 @@ keystore as a file called my-release-key.jks, saving it in the
 current directory (you can move it wherever you'd like). The keystore
 contains a single key that is valid for 10,000 days.
 
-Now you can sign you APK or app bundle manually, or configure Gradle to sign
+Now you can sign your APK or app bundle manually, or configure Gradle to sign
 your app during the build process, as described in the sections that follow.
 
 ### Sign your app manually from the command line

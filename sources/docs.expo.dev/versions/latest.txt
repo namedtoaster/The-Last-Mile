@@ -1,5 +1,5 @@
 Source: https://docs.expo.dev/versions/latest/
-Fetched: 2026-10-19
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 This documentation is available as Markdown for AI agents and LLMs. See the full Markdown index or append .md to any documentation URL.
@@ -82,7 +82,7 @@ Before each Expo SDK release, we publish beta versions of the expo package and a
 
 Expo SDK version | React Native version | React version | React Native Web version | React Native TV version | Minimum Node.js version
 |
-58.0.0 | 0.88 | 19.3.0 | 0.21.0 | 0.87-stable | 22.13.x |
+58.0.0 | 0.88 | 19.3.0 | 0.21.0 | 0.88-stable | 22.13.x |
 57.0.0 | 0.86 | 19.2.3 | 0.21.0 | 0.86-stable | 22.13.x |
 56.0.0 | 0.85 | 19.2.3 | 0.21.0 | 0.85-stable | 20.19.x |
 

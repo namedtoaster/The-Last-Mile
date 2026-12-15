@@ -1,5 +1,5 @@
 Source: https://support.google.com/googleplay/android-developer/answer/9842756
-Fetched: 2026-11-02
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 # Use Play App Signing
@@ -79,7 +79,7 @@ For new apps
 
 - Upload your app bundle. In Play Console, prepare a new release. By default, when you upload your app bundle, your app is automatically enrolled in quantum-ready, hybrid signing with Google-generated keys.
 
-- Optional: Change your app signing key. Advanced developers who want to manage their own key can change this default before a release is rolled out in the open testing or production track. Go to the Play app signing page (Protected with Play > Play Store protection > Manage Play app signing) and click Change key. You can then choose to:
+- Optional: Change your app signing key. Advanced developers who want to manage their own key can change this default before a release is rolled out in the open testing or production track. Go to the Play app signing page (Protected with Play > Play Store distribution > Go to Play app signing & Protected with Play > Play Store protection > Manage Play app signing) and click Change key. You can then choose to:
 
 - Use the same key as another app in this developer account.
 
@@ -89,7 +89,7 @@ For existing apps
 
 If you manage your own keys and upload APKs, you can upgrade to Play App Signing to take advantage of app bundles and Play enhancements.
 
-- Sign in to Play Console, select your app, and go to the Play app signing page (Protected with Play > Play Store protection > Manage Play app signing).
+- Sign in to Play Console, select your app, and go to the Play app signing page (Protected with Play Play Store distribution > Go to Play app signing & Protected with Play > Play Store protection > Manage Play app signing).
 
 - Accept the terms of service if you haven't already.
 
@@ -103,7 +103,7 @@ If your app uses APIs such as Google Maps, OAuth, or Facebook Login, those servi
 
 Because Google signs the final APK, you must register the Google-held app signing key fingerprint with your API providers, not just your local upload key.
 
-- Sign in to Play Console, select your app, and go to the Play app signing page (Protected with Play > Play Store protection > Manage Play app signing).
+- Sign in to Play Console, select your app, and go to the Play app signing page (Protected with Play Play Store distribution > Go to Play app signing & Protected with Play > Play Store protection > Manage Play app signing).
 
 - Scroll to the App signing key section.
 
@@ -131,7 +131,7 @@ Important: Because the platform does not enforce the upgraded key on Android 12 
 
 ### Upgrade your key
 
-- Sign in to Play Console, select your app, and go to the Play app signing page (Protected with Play > Play Store protection > Manage Play app signing).
+- Sign in to Play Console, select your app, and go to the Play app signing page (Protected with Play Play Store distribution > Go to Play app signing & Protected with Play > Play Store protection > Manage Play app signing).
 
 - Under the 'App signing key' section, click Upgrade key.
 
@@ -159,7 +159,7 @@ keytool -export -rfc -keystore upload-keystore.jks -alias upload -file upload_ce
 
 Note: For help with keytool and keystore paths, see the Android Studio app signing guide).
 
-- In Play Console, go to the Play app signing page (Protected with Play > Play Store protection > Manage Play app signing).
+- In Play Console, go to the Play app signing page (Protected with Play Play Store distribution > Go to Play app signing & Protected with Play > Play Store protection > Manage Play app signing).
 
 - In the 'Upload key certificate' section, click Request upload key reset.
 

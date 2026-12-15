@@ -1,5 +1,5 @@
 Source: https://docs.expo.dev/versions/latest/sdk/build-properties/
-Fetched: 2026-11-02
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 This documentation is available as Markdown for AI agents and LLMs. See the full Markdown index or append .md to any documentation URL.
@@ -60,7 +60,7 @@ app.jsonCopy
 {
 "android": {
 "compileSdkVersion": 37,
-"targetSdkVersion": 36,
+"targetSdkVersion": 37,
 "buildToolsVersion": "37.0.0"
 },
 "ios": {
@@ -82,7 +82,7 @@ plugins: [
 {
 android: {
 compileSdkVersion: 37,
-targetSdkVersion: 36,
+targetSdkVersion: 37,
 buildToolsVersion: '37.0.0',
 },
 ios: {

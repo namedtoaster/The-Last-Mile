@@ -1,5 +1,5 @@
 Source: https://docs.railway.com/networking/domains/working-with-domains
-Fetched: 2026-10-12
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 # Working with Domains
@@ -240,7 +240,7 @@ Note: DNS changes may take some time to propagate. You may want to refresh your 
 
 Once a custom domain has been correctly configured, Railway will automatically generate and apply a Let's Encrypt certificate. This means that any custom domain on Railway will automatically be accessible via https://.
 
-We provide Let's Encrypt SSL certificates using ECDSA keys. Certificates are valid for 90 days and are automatically renewed when 30 days of validity remain.
+We provide Let's Encrypt SSL certificates using RSA-2048 keys. Certificates are valid for 90 days and are automatically renewed when 30 days of validity remain.
 
 Certificate issuance should happen within an hour of your DNS being updated with the values we provide.
 

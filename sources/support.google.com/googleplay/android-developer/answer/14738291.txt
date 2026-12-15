@@ -1,5 +1,5 @@
 Source: https://support.google.com/googleplay/android-developer/answer/14738291
-Fetched: 2026-10-19
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 # Provide information for the Health apps declaration form
@@ -8,7 +8,7 @@ This is a plain text copy of the official page, made by scripts/snapshot-sources
 
 In April 2024, we announced an update to our Health Apps policy that applies to a large number of apps on Google Play. As part of this update, we added new requirements to help promote trust in the Google Play ecosystem by keeping Google Play secure for users.
 
-Under these new requirements, developers must complete the Health apps declaration form on the App contentpage (Policy > App content) in Play Console.
+Under these new requirements, developers must complete the Health apps declaration form on the App contentpage (Monitor and improve > Policy and programs > App content) in Play Console.
 
 ### Which developers need to complete the Health apps declaration in Play Console?
 
@@ -140,7 +140,7 @@ Important: If your app doesn’t provide any health features or access health da
 
 When you're ready to start, here's how you complete and submit your Health apps declaration in Play Console:
 
-- Open Play Console and go to the App contentpage (Policy > App content).
+- Open Play Console and go to the App contentpage (Monitor and improve > Policy and programs > App content).
 
 - Under "Health Apps," click Start.
 

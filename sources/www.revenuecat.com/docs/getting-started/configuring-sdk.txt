@@ -1,5 +1,5 @@
 Source: https://www.revenuecat.com/docs/getting-started/configuring-sdk
-Fetched: 2026-11-09
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 On this page
@@ -510,7 +510,7 @@ purchases.proxyURL = "https://api.rc-backup.com/";
 #### Listening for CustomerInfo updates​
 
 📘Note
-RevenueCat doesn't push new data to the SDK, so this method is only called when CustomerInfo is updated from another SDK method or after a purchase is made on the current device.
+RevenueCat doesn't push new data to the SDK, so this method is only called when CustomerInfo is updated from another SDK method or after a purchase is made on the current device. The one exception is the expiration of a Granted Entitlement.
 
 Implement the following delegate method to receive updates to the CustomerInfo object:
 
@@ -535,7 +535,7 @@ If the purchase should never be made, you don't need to ever call the defermentB
 #### Listening for CustomerInfo updates​
 
 📘Note
-RevenueCat doesn't push new data to the SDK, so this method is only called when CustomerInfo is updated from another SDK method or after a purchase is made on the current device.
+RevenueCat doesn't push new data to the SDK, so this method is only called when CustomerInfo is updated from another SDK method or after a purchase is made on the current device. The one exception is the expiration of a Granted Entitlement.
 
 Implement the following listener to receive updates to the CustomerInfo object:
 

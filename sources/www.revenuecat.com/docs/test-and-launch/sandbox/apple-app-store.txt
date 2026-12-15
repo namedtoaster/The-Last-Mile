@@ -1,5 +1,5 @@
 Source: https://www.revenuecat.com/docs/test-and-launch/sandbox/apple-app-store
-Fetched: 2026-10-19
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 On this page
@@ -129,6 +129,35 @@ Go to your app's configuration page in your RevenueCat project settings (Project
 👍You did it!
 You're ready to make purchases locally in the simulator!
 
+## StoreKit Configuration File Purchases After Your First Production Purchase​
+
+StoreKit 2 purchases made with a StoreKit Configuration File in Xcode are created on your machine and signed with a certificate that Xcode generates locally.
+RevenueCat can't verify them with Apple, so anyone could forge one.
+To stop forged purchases from granting entitlements or in-app currency in a live app, RevenueCat restricts these purchases once your app has real customers.
+
+- Before your app's first production purchase: StoreKit Configuration File purchases are accepted as usual.
+
+- After your app's first production purchase: StoreKit Configuration File purchases are only accepted for App User IDs on your project's sandbox testing access allowlist. Any other purchase is rejected, and grants no entitlements or in-app currency.
+
+It can take up to a day after your first production purchase for the restriction to apply.
+
+To keep testing with a StoreKit Configuration File after launch:
+
+- Go to Project Settings > General > Sandbox testing access.
+
+- Select Allowed App User IDs only.
+
+- Add the App User IDs you test with to the allowlist, and click Save changes.
+
+Test with a fixed App User ID
+Anonymous App User IDs change when the app is reinstalled, so identify your test user with a fixed App User ID and add that ID to the allowlist.
+
+When a purchase is rejected, the SDK returns an invalid receipt error with this message:
+
+StoreKit 2 purchases made with a StoreKit Configuration file in Xcode can't be verified, so they are only accepted for App User IDs on the Sandbox testing access allowlist.
+
+This does not affect regular Apple sandbox purchases, TestFlight purchases, or StoreKit 1 purchases verified with the certificate you uploaded above.
+
 ## Testing Subscription Offers on the Simulator​
 
 For sandbox and production subscription offers, they are signed using the In-App Key. However, when using a StoreKit Configuration file, the key used to sign offers must be exported from Xcode directly.
@@ -195,6 +224,22 @@ Production subscription period | Sandbox subscription renewal | TestFlight subsc
 6 months | 30 minutes | 1 day |
 1 year | 1 hour | 1 day |
 
+## Repeating a Test Purchase​
+
+To buy the same product again with the same sandbox tester, clear the tester's purchase history in App Store Connect:
+
+- Go to App Store Connect > Users and Access > Sandbox and select your sandbox tester.
+
+- Clear the tester's purchase history.
+
+- Make the purchase again on your test device.
+
+Clearing the purchase history is faster than creating a new sandbox tester for every test run.
+
+Deleting the customer in RevenueCat does not reset an App Store purchase. The purchase stays in the sandbox tester's Apple purchase history, and the next restore or sync brings it back.
+
+To check how your app reacts to gaining and losing access without buying anything, grant and revoke an entitlement instead. See Testing entitlement access without purchasing.
+
 ## Deleting Test Users​
 
 When testing, it may be helpful to delete a customer and all their receipts from RevenueCat to simulate a new installation. You can delete a specific user from the customer dashboard in RevenueCat. See our docs on deleting users for more information.
@@ -226,7 +271,7 @@ If you're getting the error "Account Not In This Store" when attempting to make 
 - Attempt to make the purchase again, and sign in when prompted
 
 📘Make sure to log out of the sandbox user on your testing device
-Deleting the user from RevenueCat doesn't delete the user's purchase history with Apple. It only deletes the user's receipt and metadata from our servers. That means making or restoring purchases will restore those purchases with RevenueCat. To simulate purchasing as a completely new user, make sure to log out of the sandbox account on your device and create a new one.
+Deleting the user from RevenueCat doesn't delete the user's purchase history with Apple. It only deletes the user's receipt and metadata from our servers. That means making or restoring purchases will restore those purchases with RevenueCat. To buy the same product again, clear the sandbox tester's purchase history. To simulate purchasing as a completely new user, log out of the sandbox account on your device and create a new one.
 
 ## Next Steps​
 

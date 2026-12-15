@@ -1,5 +1,5 @@
 Source: https://support.google.com/googleplay/android-developer/answer/9514050
-Fetched: 2026-10-19
+Fetched: 2026-12-15
 This is a plain text copy of the official page, made by scripts/snapshot-sources.mjs. The page itself is the rule.
 
 # Requirements for apps that communicate government information
@@ -47,7 +47,7 @@ To ensure a safe and trusted environment for users, your privacy policy must dis
 
 ## Government app declaration requirements
 
-In 2023, we added new requirements to help promote trust in the Google Play ecosystem by keeping Google Play secure for users and safeguard legitimate businesses. Under these requirements, as of January 31, 2023, developers must complete the Government apps declaration on the App content page (Policy and programs > App content) in Play Console. Completing the government declaration requirements also allows your app to become eligible for official endorsement signified by a clear visual treatment on the Play store, provided further eligibility criteria is also verified.
+In 2023, we added new requirements to help promote trust in the Google Play ecosystem by keeping Google Play secure for users and safeguard legitimate businesses. Under these requirements, as of January 31, 2023, developers must complete the Government apps declaration on the App content page (Monitor and improve > Policy and programs > App content) in Play Console. Completing the government declaration requirements also allows your app to become eligible for official endorsement signified by a clear visual treatment on the Play store, provided further eligibility criteria is also verified.
 
 ## Related content
 
