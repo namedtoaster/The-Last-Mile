@@ -14,6 +14,9 @@
  *     names one of its own files in a shell or interpreter command, no code file
  *     outside a fenced block) and keeps its non-image files under 450 KiB, a margin
  *     under the directory's 500 KiB limit
+ *   - no text in the plugin folder that the directory's submission scan warns on:
+ *     download and run (curl, wget, piping into a shell), reading the current
+ *     folder ($PWD, pwd, cwd), or secrets read from the environment ($API_KEY)
  *   - the Tools add-on (tools/, installed from GitHub only) passes the same skill
  *     checks; its scripts live there
  *   - every templates/, scripts/ or references/ file a skill names exists (a
@@ -190,6 +193,25 @@ for (const file of pluginTextFiles) {
 }
 const BUDGET = 450 * 1024;
 if (nonImageBytes > BUDGET) errors.push(`plugin/: files other than images total ${nonImageBytes} bytes, over the 450 KiB budget (the directory refuses over 500 KiB)`);
+
+// The plugin directory's submission scan matches plain text, prose included, and
+// warns on: a download and run pattern (it named `curl` in a sentence), reading the
+// installer's current folder (it counts that as a possible credential, and paired it
+// with the word "host" elsewhere as one leaving the machine), and secrets read from
+// the environment. Keep all three out of plugin/ entirely.
+const SCAN_RULES = [
+  [/\b(curl|wget|iwr|irm|iex|Invoke-WebRequest|Invoke-Expression)\b|\|\s*(sudo\s+)?(sh|bash|zsh)\b/i, 'a download and run pattern; say "fetch the page" instead, or point to the tool\'s own install page'],
+  [/\$\{?PWD\b|\bpwd\b|\bcwd\b|getcwd/, 'reads the current folder; use CLAUDE_PROJECT_DIR, git rev-parse --show-toplevel, or a placeholder path'],
+  [/\$\{?[A-Z0-9_]*(KEY|TOKEN|SECRET|PASSWORD|DSN)\b|process\.env\.[A-Z0-9_]*(KEY|TOKEN|SECRET|PASSWORD|DSN)/, 'reads a secret from the environment; write a fake value such as YOUR_API_KEY, or ask through a sensitive userConfig option'],
+];
+for (const file of pluginTextFiles) {
+  const shown = `plugin/${relative(PLUGIN, file)}`;
+  readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+    for (const [pattern, why] of SCAN_RULES) {
+      if (pattern.test(line)) errors.push(`${shown}:${i + 1}: ${why} (the plugin directory's scan flags this)`);
+    }
+  });
+}
 
 try {
   const manifest = JSON.parse(readFileSync(join(PLUGIN, '.claude-plugin/plugin.json'), 'utf8'));

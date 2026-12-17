@@ -111,6 +111,13 @@ never runs a `tools/` file. A script never reads keys or settings from the user'
 environment; take them as arguments. Keep scripts few and small, explain what they
 do at the top, and expect every line to be read in review.
 
+The directory's submission scan also reads every line of `plugin/` as plain text,
+prose included, and warns on three things: a download and run pattern (even naming
+`curl` in a sentence), reading the current folder (`$PWD`, `pwd`, `cwd`), and a
+secret read from the environment (`$API_KEY`; write `YOUR_API_KEY` instead). Keep
+all three out of `plugin/`. Fetch pages with the session's web fetch tool, and take
+the project folder from `CLAUDE_PROJECT_DIR` or `git rev-parse --show-toplevel`.
+
 Repo tooling (evals, `scripts/`, `sync/`, workflows) stays outside `plugin/` and
 `tools/` and can be any type.
 
