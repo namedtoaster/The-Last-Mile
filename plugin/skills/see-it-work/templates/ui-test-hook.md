@@ -21,7 +21,8 @@ cd "${CLAUDE_PROJECT_DIR:-}" 2>/dev/null || cd "$(dirname "$0")/.." || exit 0
 # The hook payload arrives as JSON on stdin; pull out the edited file path.
 file_path="$(cat | sed -n 's/.*"file_path"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)"
 [ -z "$file_path" ] && exit 0
-rel="${file_path#"$PWD"/}"
+root="${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null)}"
+rel="${file_path#"$root"/}"
 
 case "$rel" in *.ts|*.tsx) ;; *) exit 0 ;; esac
 case "$rel" in "$ROUTES_DIR"/*|"$COMPONENTS_DIR"/*|"$TESTS_DIR"/*) ;; *) exit 0 ;; esac

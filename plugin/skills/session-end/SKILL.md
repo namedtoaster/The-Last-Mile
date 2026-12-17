@@ -161,7 +161,7 @@ Push to the destination in the settings [a branch].
   container, a VM or a separate clone commits to a copy the merger never sees, so
   "ready" names a branch that is not there, and the work goes when the sandbox
   does. A merger on the other side of a boundary (the Windows side of WSL, another
-  host) cannot see the path at all and reports the repo as missing. So before saying
+  computer) cannot see the path at all and reports the repo as missing. So before saying
   ready, run `git rev-parse --git-common-dir` and confirm it is the `.git` of the
   main checkout, and name that checkout's full path and the machine or shell it
   lives in, so the merge runs there. If you are not in that repo, or cannot tell,
