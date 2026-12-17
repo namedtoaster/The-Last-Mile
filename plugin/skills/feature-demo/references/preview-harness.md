@@ -47,7 +47,7 @@ Two settings that are not obvious:
 ```
 node <harness>/build.mjs <page>
 chrome --headless --disable-gpu --hide-scrollbars \
-  --window-size=390,1500 --screenshot=out.png "file://$PWD/<page>.html#<variant>"
+  --window-size=390,1500 --screenshot=out.png "file:///<full path to the output folder>/<page>.html#<variant>"
 ```
 
 On macOS, Chrome lives at

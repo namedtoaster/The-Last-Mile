@@ -162,8 +162,8 @@ and every environment, cloud sessions included, can run one.
 
 - **Behaviour:** component tests with the project's runner (Vitest or Jest with
   Testing Library), written first and watched failing, exactly as in step 2.
-- **Look:** run the site (the dev server, or the branch's preview deploy if the
-  host makes one), open the page with Playwright and screenshot it at 390 by 844
+- **Look:** run the site (the dev server, or the branch's preview deploy if there
+  is one), open the page with Playwright and screenshot it at 390 by 844
   and at 1280 by 800. Read both images. Most layout bugs on a website only show at
   one of the two widths.
 - **Signed in pages:** sign in through the real form in the script, with a test

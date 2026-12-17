@@ -15,8 +15,8 @@ release's state, and the next session starts from it.
 ## Showing it
 
 1. **Check the pages.** For every row with a `url` (a page the stores need to load),
-   fetch it with the session's web fetch tool, or ask for its status code with
-   `curl`, following redirects. Set the row `done` when it loads (a 2xx answer) and
+   fetch it with the session's web fetch tool, following redirects, and read the
+   status code. Set the row `done` when it loads (a 2xx answer) and
    `blocked`, with what came back in `detail`, when it does not. A page the session
    cannot reach keeps its state; see the next section.
 2. **Show the board** in the reply as a table grouped by `group`, in file order:
