@@ -14,7 +14,7 @@
     {
       "name": "the-last-mile-tools",
       "source": "./tools",
-      "description": "Add-on for The Last Mile with the two features that run scripts: a screen history that keeps every version of what the app looks like (with an Android walk recorder and a page that compares versions), and the release status board as an animated page. Installing it installs The Last Mile too."
+      "description": "Add-on for The Last Mile with the features that run scripts: sync (keeps a project's copy of the skills current), a screen history that keeps every version of what the app looks like (with an Android walk recorder and a page that compares versions), and the release status board as an animated page. Installing it installs The Last Mile too."
     }
   ]
 }

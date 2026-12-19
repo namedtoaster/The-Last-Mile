@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.6.1 (unreleased)
+
+- **sync moves to The Last Mile Tools.** The directory's security scan refused 0.6.0
+  (2026-12-17) for "loads code or instructions from outside the plugin": sync fetches
+  `sync/sync.mjs` from GitHub, runs it, and copies in skills from the repo. That is
+  the add-on's job now; `plugin/` holds no step that downloads and runs anything.
+- **connect-tools no longer gives an unpinned `@latest` command** for Firebase's
+  server. It says to install the Firebase CLI, then add its `mcp` command.
+- **No skill reads The Last Mile's saved page copies from GitHub any more.**
+  fact-check, the ship sweep's rulebooks, Play Console steps and the status board
+  now open the official page directly. If it will not load, they try another route,
+  then a search (a lead only), then ask the user to paste it. The weekly snapshot
+  job still runs for maintainers.
+- **The status board's workflow template pins `actions/checkout`** to a full commit
+  hash (v4.4.0) instead of the `v4` tag.
+- **`validate.mjs` blocks these in `plugin/`:** an `@latest` package, a skill that
+  fetches a script, and a GitHub Action not pinned to a full commit hash.
+
 ## 0.6.0 (unreleased)
 
 - **Two editions: a skills-only plugin for Anthropic's directory, and a Tools add-on

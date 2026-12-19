@@ -16,15 +16,17 @@ one command gets everything:
   version with the one before and the last release.
 - **ship-board:** the release status board the ship skill keeps, drawn as an
   animated page that works on a phone and a colored board in the terminal.
+- **sync:** brings a project's copy of the skills up to date from GitHub and pushes
+  it, for devices that cannot load plugins.
 
 Without this add-on, the ship skill still keeps and shows the board as a table, and
-every other skill works the same. Only these two features need it.
+every other skill works the same. Only these features need it.
 
 ## Why it is separate
 
 Anthropic's plugin directory takes plugins from organizations that are not Verified
 only when they hold no runnable scripts. The Last Mile in the directory is the
-skills-only edition. These two features run scripts, so they live here. Each script
+skills-only edition. These features run scripts or pull skills from GitHub, so they live here. Each script
 is a Markdown file with the code in one fenced block, so you can read every line
 before it runs; a skill pipes the block into Node from your project folder.
 

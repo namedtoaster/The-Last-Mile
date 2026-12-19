@@ -193,7 +193,7 @@ the rules are current, then check each one **against the app, not the docs**:
   that none of their causes has come back. A repeat of the app's own rejection is the
   most avoidable one there is.
 - Then walk the full rulebooks in `references/rulebooks.md`, section by section, from
-  their saved copies. The traps are what has caught apps before; the rulebooks are
+  the pages as they are today. The traps are what has caught apps before; the rulebooks are
   everything else. List every section with "applies" or "does not apply" in one line,
   and check the ones that apply against the app, including its bundled content and
   copy, not only its code.

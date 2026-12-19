@@ -43,18 +43,12 @@ otherwise write "From experience" or "Needs a human".
 1. **Open the source page.** Fetch the page itself. A search snippet or summary is
    not enough. If the page will not load (blocked, login wall, timeout), use these
    in order and say which one you used:
-   - **The Last Mile's saved copy.** A weekly job saves a text copy of every page the
-     ship references cite. Read `sources/index.json` in The Last Mile
-     (`https://raw.githubusercontent.com/namedtoaster/the-last-mile/snapshots/sources/index.json`,
-     on the `snapshots` branch), find the URL, and read `sources/<file>` from the same branch.
-     GitHub is reachable from cloud sessions by default, so this needs no settings.
-     The copy counts as the page opened on its `fetched` date: set **Checked
-     <fetched date> (saved copy of the official page)**. If `fetched` is more than a
-     month old or the entry has an `error`, say so.
    - Another route to the same page: a different fetch tool, or the page in another
      language on the same official site.
    - A search with results limited to the official domain. That is a lead: an entry
      read only this way is **Not yet checked**, per `CONTRIBUTING.md`.
+   - The user. Ask them to open the page and paste the part that matters; a pasted
+     official page counts as opened today.
    If all of these fail, leave the status as it was. If the block comes from the
    session's network rules, name the host in one line at the end of the report, as
    an optional fix; never make the user change settings to get an answer.
@@ -77,8 +71,8 @@ otherwise write "From experience" or "Needs a human".
 Steps through a console (App Store Connect, Play Console, RevenueCat, a registrar)
 are facts too, and the most likely to drift. Before giving or writing any:
 
-- Read the saved copy of the vendor's page for that screen, and give the steps in
-  its words. Say which steps come from the page and which from memory.
+- Open the vendor's current page for that screen, and give the steps in its
+  words. Say which steps come from the page and which from memory.
 - Name the fields the user will see in order, so a missing or extra field shows up
   at once. When the user reports a different screen, ask for the exact text or a
   screenshot, correct the reference the same day, and mark it **Seen on screen**.
@@ -119,10 +113,6 @@ many.
   the release (iOS, Android, or both) before preparing the submission.
 - **When a rule seems to have moved:** a rejection names a guideline the traps do not
   match, or the user hears a store rule changed.
-- **When a saved copy changes:** the weekly snapshot job
-  (`.github/workflows/snapshot-sources.yml`) commits every page whose text changed.
-  A changed or failed page opens a "Re-check facts" issue naming the reference files
-  that cite it; run this skill on those files and close the issue with the result.
 
 ## Done when
 

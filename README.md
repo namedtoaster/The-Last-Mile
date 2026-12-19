@@ -34,8 +34,8 @@ Then, in your app's folder:
 /ship
 ```
 
-That gets every skill. For the two features that run scripts (the screen history
-and the animated status board), install the Tools add-on instead, which brings the
+That gets every skill. For the features that run scripts (sync, the screen
+history and the animated status board), install the Tools add-on instead, which brings the
 plugin with it:
 
 ```
@@ -48,17 +48,17 @@ plugin with it:
 | --- | --- | --- |
 | Folder | [`plugin/`](plugin/) | [`tools/`](tools/) |
 | Install | `/plugin install the-last-mile@the-last-mile`, or from Anthropic's plugin directory | `/plugin install the-last-mile-tools@the-last-mile` (installs The Last Mile too) |
-| What you get | Every skill: `/ship`, the rejection sweep, store listing, the status board as a table, see-it-work, screen atlas and the rest | Adds `screen-history` (every version of your screens, with an Android walk recorder) and `ship-board` (the status board as an animated page you can open on your phone) |
+| What you get | Every skill but sync: `/ship`, the rejection sweep, store listing, the status board as a table, see-it-work, screen atlas and the rest | Adds `sync` (keeps a project's copy of the skills current), `screen-history` (every version of your screens, with an Android walk recorder) and `ship-board` (the status board as an animated page you can open on your phone) |
 | Runs scripts of its own | No. Skills, references and code templates only | Yes, three, each a Markdown file you can read before it runs |
 
 Why two: Anthropic's plugin directory takes plugins from organizations it has not
 Verified only when they bundle no runnable scripts. So the directory carries the
 skills-only edition, and the add-on carries the scripts. If you came from the
-directory and want the screen history or the animated board, add this marketplace
+directory and want sync, the screen history or the animated board, add this marketplace
 and install the add-on with the two commands above. Everything else in this repo
 (evals, checks, sync) is for working on the plugins.
 
-![Version](https://img.shields.io/badge/version-0.6.0-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Stage](https://img.shields.io/badge/status-early-orange)
+![Version](https://img.shields.io/badge/version-0.6.1-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Stage](https://img.shields.io/badge/status-early-orange)
 
 ## What `/ship` does
 
@@ -194,7 +194,7 @@ written for any stack; see-it-work is still Expo first.
 | mine-community | Mines a founder community for what is working, filtered for survivorship bias and promo posts |
 | build-a-baseline | Stops conclusions drifting between sessions by turning a judgement call into a fixed scoring rule over measured data, with validated inputs |
 | search-pages | Finds the search phrases you can win and builds the pages that get the app found |
-| sync | Brings a project's copy of these skills up to date and pushes it, from your phone or desktop |
+| sync (Tools add-on) | Brings a project's copy of these skills up to date and pushes it, from your phone or desktop |
 
 ## Contributing
 

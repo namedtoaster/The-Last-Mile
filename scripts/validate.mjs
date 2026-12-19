@@ -201,6 +201,12 @@ if (nonImageBytes > BUDGET) errors.push(`plugin/: files other than images total 
 // the environment. Keep all three out of plugin/ entirely.
 const SCAN_RULES = [
   [/\b(curl|wget|iwr|irm|iex|Invoke-WebRequest|Invoke-Expression)\b|\|\s*(sudo\s+)?(sh|bash|zsh)\b/i, 'a download and run pattern; say "fetch the page" instead, or point to the tool\'s own install page'],
+  // 0.6.0 was refused for "loads code or instructions from outside the plugin": the
+  // sync skill fetched a script from GitHub and ran it, and connect-tools gave an
+  // unpinned `@latest` package to run.
+  [/\buses:\s*[\w.-]+\/[\w./-]+@(?![0-9a-f]{40}\b)/, 'a GitHub Action pinned to a tag, which can change after review; pin it to a full commit hash'],
+  [/@latest\b/, 'an unpinned package (@latest) that downloads new code at run time; point to the vendor\'s install page instead'],
+  [/\b(fetch|download)\w*\b[^.]*\.(m?js|cjs|sh|py|ps1)\b/i, 'fetches a script at run time; anything that downloads and runs code belongs in tools/'],
   [/\$\{?PWD\b|\bpwd\b|\bcwd\b|getcwd/, 'reads the current folder; use CLAUDE_PROJECT_DIR, git rev-parse --show-toplevel, or a placeholder path'],
   [/\$\{?[A-Z0-9_]*(KEY|TOKEN|SECRET|PASSWORD|DSN)\b|process\.env\.[A-Z0-9_]*(KEY|TOKEN|SECRET|PASSWORD|DSN)/, 'reads a secret from the environment; write a fake value such as YOUR_API_KEY, or ask through a sensitive userConfig option'],
 ];

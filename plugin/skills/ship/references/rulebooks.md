@@ -4,9 +4,9 @@
 themselves, so the rejection sweep can check an app against every section instead of
 only the ones someone happened to get caught by.
 
-The weekly snapshot job saves a text copy of each page below (see the fact-check
-skill for how to read one when the live page is blocked). Read the saved copy, note
-its fetched date, and cite the guideline number or policy name for every finding.
+Open each page below as it is today (if one will not load, use the fallbacks in the
+fact-check skill), note the date you read it, and cite the guideline number or
+policy name for every finding.
 
 ## Apple
 
@@ -19,8 +19,8 @@ its fetched date, and cite the guideline number or policy name for every finding
 - [Developer Program Policy](https://support.google.com/googleplay/android-developer/answer/18258653):
   the whole policy on one page, "effective September 30, 2026". Observed 2026-10-19:
   answer 17190352 and 18258653 both carry that same version (saved copies fetched
-  2026-10-13 and 2026-10-14). If the saved copy is old or missing, find the current
-  page from the Policy Center.
+  2026-10-13 and 2026-10-14). If the page has moved or shows an older date, find the
+  current one from the Policy Center.
 - [Policy Center](https://play.google/developer-content-policy/): the index of every
   policy topic.
 - [Health Content and Services](https://support.google.com/googleplay/android-developer/answer/16679511):
@@ -42,6 +42,6 @@ its fetched date, and cite the guideline number or policy name for every finding
    notification text are all read by the reviewer. Anything that reads as medical,
    financial or legal advice gets the stricter sections.
 4. Report each finding with the guideline number (Apple) or policy name (Google), the
-   quoted rule from the saved copy, the file and line, and the saved copy's date.
+   quoted rule from the page, the file and line, and the date you read the page.
 5. A finding that rests on judgment ("could be read as medical advice") is reported as
    a risk with the reason, not as a certain rejection.

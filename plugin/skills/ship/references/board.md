@@ -112,8 +112,8 @@ A row is read by someone deciding what to do next, so:
 Take every URL from this skill's references (`domains.md` for registrars and hosts,
 `stacks.md` for build and upload tools, `facts.md` for store rules) or from the
 current official docs. Never write a URL from memory. Start pages for the common
-rows, listed 2026-10-13. Only the Google Play account how to page has a saved copy
-(checked 2026-10-19, saved copy fetched 2026-10-12); the others are unverified:
+rows, listed 2026-10-13. Only the Google Play account how to page has been checked
+(2026-10-19); the others are unverified:
 
 | Row | Link |
 | --- | --- |

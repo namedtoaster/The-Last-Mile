@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Earlier results
         run: git fetch -q --depth=1 origin last-mile-checks && git show FETCH_HEAD:checks.json > "$RUNNER_TEMP/checks.json" || echo '{"pages":{}}' > "$RUNNER_TEMP/checks.json"

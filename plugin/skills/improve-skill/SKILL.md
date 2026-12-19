@@ -75,4 +75,4 @@ Mark it **From experience** unless you opened the official page this session.
 - Tell the user, in a few lines: what went wrong, where the fix went, and the pull
   request link. Once it is merged, the project picks it up on the next sync: the
   "Sync The Last Mile skills" workflow (daily, or Run workflow from the Actions
-  tab), or `node .claude/last-mile/sync.mjs` and a commit.
+  tab), or the sync skill from The Last Mile Tools.
