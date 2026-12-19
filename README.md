@@ -59,7 +59,7 @@ directory and want connect-tools, improve-skill, extract-lessons, sync, the scre
 and install the add-on with the two commands above. Everything else in this repo
 (evals, checks, sync) is for working on the plugins.
 
-![Version](https://img.shields.io/badge/version-0.6.3-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Stage](https://img.shields.io/badge/status-early-orange)
+![Version](https://img.shields.io/badge/version-0.6.4-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Stage](https://img.shields.io/badge/status-early-orange)
 
 ## What `/ship` does
 

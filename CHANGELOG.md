@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.4 (unreleased)
+
+- **No text tells Claude how to get past a site's defences.** The directory policy
+  refused 0.6.3 (2026-12-19) for it. fact-check no longer tries another fetch tool
+  after a block or login wall; it searches, then asks the user. mine-community uses
+  a forum's public feed and the user's own saved page, with no talk of what scripts
+  are refused. search-pages no longer sends a browser user agent; a run of empty
+  answers means stop and wait. domains.md drops a leftover saved copy line.
+- **`validate.mjs` blocks that wording in `plugin/`.**
+
 ## 0.6.3 (unreleased)
 
 0.6.2 passed the security scan, and the directory policy refused it (2026-12-19)

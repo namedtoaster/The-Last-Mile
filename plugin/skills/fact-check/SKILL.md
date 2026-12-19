@@ -41,16 +41,14 @@ otherwise write "From experience" or "Needs a human".
 ## Check each entry
 
 1. **Open the source page.** Fetch the page itself. A search snippet or summary is
-   not enough. If the page will not load (blocked, login wall, timeout), use these
-   in order and say which one you used:
-   - Another route to the same page: a different fetch tool, or the page in another
-     language on the same official site.
+   not enough. If the page does not load, do not try to get past it. Use these in
+   order and say which one you used:
    - A search with results limited to the official domain. That is a lead: an entry
      read only this way is **Not yet checked**, per `CONTRIBUTING.md`.
    - The user. Ask them to open the page and paste the part that matters; a pasted
      official page counts as opened today.
-   If all of these fail, leave the status as it was. If the block comes from the
-   session's network rules, name the host in one line at the end of the report, as
+   If all of these fail, leave the status as it was. If the session's own network
+   settings stopped it, name the host in one line at the end of the report, as
    an optional fix; never make the user change settings to get an answer.
 2. **Find the supporting sentence.** Quote it word for word in your notes. If the
    entry has no source, search the official docs (Apple, Google, Expo, the tool's own

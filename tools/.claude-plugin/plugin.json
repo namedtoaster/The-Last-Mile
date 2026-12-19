@@ -1,7 +1,7 @@
 {
   "name": "the-last-mile-tools",
   "displayName": "The Last Mile Tools",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "description": "The script-powered parts of The Last Mile, for installs from GitHub: improve-skill and extract-lessons (send fixes and lessons back as pull requests), the screen history (every version of what the app looks like, with an Android walk recorder and a page that compares versions) the animated release status board, connect-tools (adds the official MCP servers of the services an app uses), and sync (keeps a project's copy of the skills current). Installs The Last Mile itself as a dependency.",
   "author": {
     "name": "Dave Campbell",

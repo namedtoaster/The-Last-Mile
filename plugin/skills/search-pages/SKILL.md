@@ -48,9 +48,9 @@ minutes.
 
 Two things about that endpoint, because it fails quietly rather than loudly:
 
-- **Send a browser User-Agent.** Without one it sometimes answers an empty list
-  instead of an error, and an empty list is indistinguishable from a seed nobody
-  searches.
+- **An empty list is not proof nobody searches a phrase.** It also comes back
+  empty when the service is refusing requests. Treat a run of empties as a refusal:
+  stop, wait, and try later at a slower pace.
 - **Make the script refuse to write the file when too many calls failed.** It is
   undocumented and unmetered, so hammering it gets your IP answering empty lists.
   A throttled run therefore produces a short list that reads exactly like a niche

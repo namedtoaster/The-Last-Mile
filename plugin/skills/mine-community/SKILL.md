@@ -91,11 +91,9 @@ and do not reopen it.
 
 Prefer whatever the user can give you with least effort. In order:
 
-1. **The public feed, which costs the user nothing.** A forum that refuses its
-   JSON API to scripts often still publishes a feed that answers them fine, so
-   try the feed before asking a person to do anything. For Reddit, `/.json`
-   answers a script 403 whatever user agent it sends, while the Atom feed answers
-   200 and carries the full post body:
+1. **The public feed, which costs the user nothing.** Many forums publish a feed
+   for readers, so try it before asking a person to do anything. Reddit's Atom
+   feed carries the full post body:
 
    ```
    https://www.reddit.com/r/<subreddit>/top/.rss?t=year
@@ -110,12 +108,12 @@ Prefer whatever the user can give you with least effort. In order:
    carries **no score and no comment count**, so ranking is position within its
    window, and nothing you write can be weighted by votes. Say so in the output.
 
-   It is rate limited hard enough that a handful of requests in a minute earns a
-   429, so pace a few seconds between windows and back off when refused.
+   It is rate limited, so pace a few seconds between windows and back off when
+   refused. If a site will not serve you, stop and use the options below.
 
 2. **The user saves the page**, when there is no feed, or when you need the
-   scores. A signed in browser is served the JSON a script is refused, so give
-   them the URL and ask them to save the file:
+   scores. Give them the URL to open in their own browser and ask them to save the
+   file:
 
    ```
    https://www.reddit.com/r/<subreddit>/top/.json?t=year&limit=100

@@ -208,6 +208,9 @@ const SCAN_RULES = [
   // 0.6.1 was refused for text telling Claude or the user to add an MCP server the
   // plugin does not declare. Name a directory connector instead, with no address.
   [/\bmcp (add|install)\b|https?:\/\/[^\s)`"]*\bmcp\b|mcpServers/i, 'tells Claude or the user to add an MCP server the plugin does not declare; name the directory connector with no address, or move the step to tools/'],
+  // 0.6.3 was refused for text telling Claude how to get past a site's defences
+  // (another tool after a login wall, a browser user agent, what a script is refused).
+  [/browser user.?agent|whatever user agent|residential prox|rotat\w* (ips?|identit|prox)|login wall|fresh browser|private window|incognito|different fetch tool|(refuses?|refused)\b.{0,40}\bscripts?\b|get (past|around) (a|the) (block|wall|limit)/i, 'tells Claude how to get past a site\'s defences; when a site says no, stop, back off, or ask the user'],
   [/@latest\b/, 'an unpinned package (@latest) that downloads new code at run time; point to the vendor\'s install page instead'],
   [/\b(fetch|download)\w*\b[^.]*\.(m?js|cjs|sh|py|ps1)\b/i, 'fetches a script at run time; anything that downloads and runs code belongs in tools/'],
   [/\$\{?PWD\b|\bpwd\b|\bcwd\b|getcwd/, 'reads the current folder; use CLAUDE_PROJECT_DIR, git rev-parse --show-toplevel, or a placeholder path'],

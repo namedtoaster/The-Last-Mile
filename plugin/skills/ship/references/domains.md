@@ -2,8 +2,7 @@
 
 How to get the pages the stores ask for onto a domain you own, and an email address
 on it. Read with step 0 of the ship skill. Registrar and host screens move, so give
-steps only from the linked pages, re-read now (the fact-check skill reads the saved
-copies when a page is blocked).
+steps only from the linked pages, re-read now.
 
 ## Do you need a domain?
 
@@ -68,7 +67,7 @@ Sources and status:
 - DNS can take minutes to a few days to reach everyone. Check with
   `dig +short example.com` and `dig +short www.example.com`.
 - A CNAME cannot share its name with any other record. A, MX and TXT records can sit on the same name together.
-- Open every page the stores will link to in a private window before submitting.
+- Open every page the stores will link to while signed out before submitting, the way a reviewer sees them.
 - Test email forwarding from an address other than the one it forwards to, or some
   providers drop it as a loop.
 
