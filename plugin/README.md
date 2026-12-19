@@ -12,8 +12,8 @@ days between releases: an App Store review check, setup, session end, seeing a c
 store listings, research, goals and more.
 
 This folder is the plugin itself, the skills-only edition: the same plugin that is
-in Anthropic's plugin directory. The project around it (evals, checks, sync for
-cloud sessions, and the Tools add-on) lives in the repository's top folder.
+in Anthropic's plugin directory. The project around it (evals, checks and the
+add-on) lives in the repository's top folder.
 
 ## Install
 
@@ -22,13 +22,9 @@ cloud sessions, and the Tools add-on) lives in the repository's top folder.
 /plugin install the-last-mile@the-last-mile
 ```
 
-Two features run scripts and come with the add-on instead: the screen history and
-the animated status board. To get them too, install the add-on, which installs this
-plugin with it (see [Two editions](https://github.com/namedtoaster/the-last-mile#two-editions)):
-
-```
-/plugin install the-last-mile-tools@the-last-mile
-```
+A few features that run scripts or reach outside the project are kept in a
+separate add-on in the same repository, described there. Nothing in this plugin
+needs it.
 
 Then, in your app's folder:
 

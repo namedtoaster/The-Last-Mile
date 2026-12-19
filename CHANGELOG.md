@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.6.3 (unreleased)
+
+0.6.2 passed the security scan, and the directory policy refused it (2026-12-19)
+for "something that needs a person's approval": sending data elsewhere, sending a
+key to a second domain, having the user install another plugin, or a lasting
+change. It named no file, so every likely match is gone from `plugin/`:
+
+- **improve-skill and extract-lessons move to The Last Mile Tools.** Both open
+  public pull requests or issues on this repo from inside the user's project.
+- **ship no longer files trap reports.** After a rejection it says in one line that
+  the repo's issues page takes them; it drafts and sends nothing.
+- **search-pages no longer signs a service account key** to call Google's API. It
+  works from a Search Console export the user gives it.
+- **The plugin README no longer gives the add-on's install command,** and
+  screen-atlas and the status board no longer link to the add-on's install.
+- **see-it-work asks before installing the test after edit hook.**
+
 ## 0.6.2 (unreleased)
 
 - **connect-tools moves to The Last Mile Tools.** 0.6.1 passed the security scan

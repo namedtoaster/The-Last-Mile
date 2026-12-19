@@ -70,8 +70,7 @@ wrong fix. A plausible mechanism, a precise sounding number nobody measured, and
 untested fix are the three that read as fact and are not.
 
 **Skill problems.** If a skill from The Last Mile did the wrong thing this session
-(a step that misled you, a missing step, a wrong default), and the user already
-asked for it to be fixed, run the improve-skill skill now. Otherwise list it in the
+(a step that misled you, a missing step, a wrong default), list it in the
 summary under **Skill problems**, one line each: the skill, what it did, what it
 should have done. A project setting that was missing is a rules file fix, not a
 skill problem.

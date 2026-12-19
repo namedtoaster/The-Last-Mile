@@ -345,19 +345,9 @@ Follow the upload path for the stack in `references/stacks.md`. Ask before each 
    `references/rejection-log.md` describes: the reviewer's words with the app's details
    redacted, what triggered it, the fix, and the general rule. Show it and write it on
    the user's yes. When the fixed build is approved, complete the entry without asking.
-6. If it would catch other apps and is not already in `references/traps.md`, offer to
-   report it to The Last Mile. Fill in the report yourself from what just happened, so
-   the user only has to say yes:
-   - **Fields:** store, stack, what happened (month and year, the reviewer's wording),
-     the guideline, what fixed it, how to check for it, and an official source if one
-     was read during the fix.
-   - **Strip the project out:** no app name, screen names, copy, user data, keys,
-     URLs or account ids. Word it for any app.
-   - Show the draft. On a yes, open it with
-     `gh issue create --repo namedtoaster/the-last-mile --title "Trap: <plain words>" --body <the fields as headed sections>`.
-     Without `gh`, give the user the form link
-     `https://github.com/namedtoaster/the-last-mile/issues/new?template=this-caught-me.yml`
-     with the draft to paste.
+6. If it would catch other apps and is not already in `references/traps.md`, say in
+   one line that The Last Mile's GitHub issues page takes trap reports. Do not file
+   anything yourself.
 
 ## 8. After it ships
 

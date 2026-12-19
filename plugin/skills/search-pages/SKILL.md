@@ -179,22 +179,12 @@ In Search Console, **sort by clicks, not impressions.** A page can collect
 thousands of impressions at position 37 and send nobody, which looks like
 progress and is not. A page at position 15 to 30 needs rewriting, not a sibling.
 
-Read it from the command line rather than the console, for the same reason the
-phrase list is a script: a figure you have to click through to and screenshot is
-a figure that gets quoted from memory. The Search Analytics API is
-`POST https://www.googleapis.com/webmasters/v3/sites/{siteUrl}/searchAnalytics/query`,
-grouped by any of `query`, `page`, `country`, `device` or `date`. Three traps:
-
-- **A service account is the auth that suits a script**, and the grant does not
-  happen in Google Cloud. Enable the API there, then paste the service account's
-  `client_email` into the property's own Settings, Users and permissions. Skipping
-  that second half gives a 403 that reads as a broken key.
-- **The property string must match how the domain was verified.** A domain
-  verified by DNS is `sc-domain:example.com`, and passing `https://example.com/`
-  for it 403s identically to having no permission at all.
-- **Google service account keys are RSA and sign as plain RS256.** If you have
-  already written a tool against App Store Connect, do not carry its EC signing
-  workaround over; it will produce a signature Google rejects.
+Work from an export, not from memory: have the user export the Performance
+report (queries and pages) from Search Console and give you the file. A figure
+read off a screen gets quoted from memory later; a file can be read again. If the
+numbers come back empty for a property, check that the property matches how the
+domain was verified (a domain verified by DNS is its own property, separate from
+`https://example.com/`).
 
 Data lags about two days, so a range ending yesterday has an empty tail that
 drags the reported average position down for no reason.

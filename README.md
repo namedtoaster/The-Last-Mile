@@ -34,7 +34,8 @@ Then, in your app's folder:
 /ship
 ```
 
-That gets every skill. For connect-tools and the features that run scripts (sync, the screen
+That gets every skill. For the skills that reach outside the project (connect-tools, improve-skill,
+extract-lessons) and the features that run scripts (sync, the screen
 history and the animated status board), install the Tools add-on instead, which brings the
 plugin with it:
 
@@ -48,17 +49,17 @@ plugin with it:
 | --- | --- | --- |
 | Folder | [`plugin/`](plugin/) | [`tools/`](tools/) |
 | Install | `/plugin install the-last-mile@the-last-mile`, or from Anthropic's plugin directory | `/plugin install the-last-mile-tools@the-last-mile` (installs The Last Mile too) |
-| What you get | Every skill but sync and connect-tools: `/ship`, the rejection sweep, store listing, the status board as a table, see-it-work, screen atlas and the rest | Adds `connect-tools` (connects the official MCP servers of the services your app uses), `sync` (keeps a project's copy of the skills current), `screen-history` (every version of your screens, with an Android walk recorder) and `ship-board` (the status board as an animated page you can open on your phone) |
+| What you get | Every skill except the add-on's: `/ship`, the rejection sweep, store listing, the status board as a table, see-it-work, screen atlas and the rest | Adds `improve-skill` and `extract-lessons` (send a fix or lesson back to this repo as a pull request), `connect-tools` (connects the official MCP servers of the services your app uses), `sync` (keeps a project's copy of the skills current), `screen-history` (every version of your screens, with an Android walk recorder) and `ship-board` (the status board as an animated page you can open on your phone) |
 | Runs scripts of its own | No. Skills, references and code templates only | Yes, three, each a Markdown file you can read before it runs |
 
 Why two: Anthropic's plugin directory takes plugins from organizations it has not
 Verified only when they bundle no runnable scripts. So the directory carries the
 skills-only edition, and the add-on carries the scripts. If you came from the
-directory and want connect-tools, sync, the screen history or the animated board, add this marketplace
+directory and want connect-tools, improve-skill, extract-lessons, sync, the screen history or the animated board, add this marketplace
 and install the add-on with the two commands above. Everything else in this repo
 (evals, checks, sync) is for working on the plugins.
 
-![Version](https://img.shields.io/badge/version-0.6.2-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Stage](https://img.shields.io/badge/status-early-orange)
+![Version](https://img.shields.io/badge/version-0.6.3-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Stage](https://img.shields.io/badge/status-early-orange)
 
 ## What `/ship` does
 
@@ -173,7 +174,7 @@ written for any stack; see-it-work is still Expo first.
 | --- | --- |
 | ship | Rejection sweep, version bump, release build, store listing, upload and submit |
 | app-store-review | `/ship sweep` under the name the stores use: runs ship's rejection sweep against App Review and Google Play review before you submit, and stops before any build or upload |
-| extract-lessons | Harvests a finished session for anything general enough to help beyond one project, and usually finds nothing |
+| extract-lessons (Tools add-on) | Harvests a finished session for anything general enough to help beyond one project, and usually finds nothing |
 | fact-check | Re-checks the store rules against the official pages and updates their dates |
 | setup | Interview that writes your rules file, first goal, handoff file and release checklist |
 | session-end | Wraps up a session: checks, docs, gotchas, goals, commit only what this session touched, push |
@@ -188,7 +189,7 @@ written for any stack; see-it-work is still Expo first.
 | research | Answers a question from official sources and files it where it will be read again |
 | set-goals | Writes the 6 week goal and closes the last cycle in a few lines |
 | port-feature | Brings a feature over from another of your own repos, adapted to this one |
-| improve-skill | Fixes a skill that misfired, from the project where it happened, as a pull request here |
+| improve-skill (Tools add-on) | Fixes a skill that misfired, from the project where it happened, as a pull request here |
 | lean-out | Finds the structural clutter that makes every new change land wrong, ranked by what it would have prevented |
 | one-time-surface | Builds or checks a hint, tour or review ask meant to appear once, so it works for real people and not just on your phone |
 | mine-community | Mines a founder community for what is working, filtered for survivorship bias and promo posts |

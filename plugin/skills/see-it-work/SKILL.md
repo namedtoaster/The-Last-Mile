@@ -133,7 +133,9 @@ Maestro flows have no template: write them from `references/layers.md`, which sa
 what each one does.
 
 1. **Component tests** with React Native Testing Library, if not already there.
-2. **The test after edit hook:** `templates/ui-test-hook.md` becomes
+2. **The test after edit hook, only on the user's yes.** It runs a test after every
+   edit Claude makes in this project, so ask first and say that in one line. On a
+   yes, `templates/ui-test-hook.md` becomes
    `scripts/ui-test-hook.sh` (make it executable), and the hook block in
    `templates/hook-settings.md` goes into `.claude/settings.json`. Edit the folder
    patterns at the top of the script.

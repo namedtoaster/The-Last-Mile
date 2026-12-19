@@ -2,9 +2,8 @@
 
 One row for everything between the app and the stores, so the user can see where the
 release stands at a glance, on a phone or a desktop. The ship skill keeps the rows in
-a status file and shows them itself, as below. With The Last Mile Tools installed
-(the GitHub install, see https://github.com/namedtoaster/the-last-mile#two-editions),
-its ship-board skill also draws the file as an animated page and a colored board in
+a status file and shows them itself, as below. When a ship-board skill is
+also installed, it draws the file as an animated page and a colored board in
 the terminal.
 
 ## Where it lives
