@@ -205,6 +205,9 @@ const SCAN_RULES = [
   // sync skill fetched a script from GitHub and ran it, and connect-tools gave an
   // unpinned `@latest` package to run.
   [/\buses:\s*[\w.-]+\/[\w./-]+@(?![0-9a-f]{40}\b)/, 'a GitHub Action pinned to a tag, which can change after review; pin it to a full commit hash'],
+  // 0.6.1 was refused for text telling Claude or the user to add an MCP server the
+  // plugin does not declare. Name a directory connector instead, with no address.
+  [/\bmcp (add|install)\b|https?:\/\/[^\s)`"]*\bmcp\b|mcpServers/i, 'tells Claude or the user to add an MCP server the plugin does not declare; name the directory connector with no address, or move the step to tools/'],
   [/@latest\b/, 'an unpinned package (@latest) that downloads new code at run time; point to the vendor\'s install page instead'],
   [/\b(fetch|download)\w*\b[^.]*\.(m?js|cjs|sh|py|ps1)\b/i, 'fetches a script at run time; anything that downloads and runs code belongs in tools/'],
   [/\$\{?PWD\b|\bpwd\b|\bcwd\b|getcwd/, 'reads the current folder; use CLAUDE_PROJECT_DIR, git rev-parse --show-toplevel, or a placeholder path'],

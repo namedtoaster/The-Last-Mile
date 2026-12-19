@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.2 (unreleased)
+
+- **connect-tools moves to The Last Mile Tools.** 0.6.1 passed the security scan
+  but the directory policy refused it (2026-12-19): plugin text may not tell Claude
+  or the user to add an MCP server the plugin does not declare. connect-tools does
+  exactly that, with an add command and address for each vendor.
+- **reference-hunt points to the Mobbin connector** in Claude's connector directory
+  instead of Mobbin's MCP setup page, and `facts.md` drops the MCP page link. setup
+  no longer names connect-tools as the next step.
+- **`validate.mjs` blocks MCP add commands and MCP addresses in `plugin/`.**
+
 ## 0.6.1 (unreleased)
 
 - **sync moves to The Last Mile Tools.** The directory's security scan refused 0.6.0

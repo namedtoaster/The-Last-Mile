@@ -34,7 +34,7 @@ Then, in your app's folder:
 /ship
 ```
 
-That gets every skill. For the features that run scripts (sync, the screen
+That gets every skill. For connect-tools and the features that run scripts (sync, the screen
 history and the animated status board), install the Tools add-on instead, which brings the
 plugin with it:
 
@@ -48,17 +48,17 @@ plugin with it:
 | --- | --- | --- |
 | Folder | [`plugin/`](plugin/) | [`tools/`](tools/) |
 | Install | `/plugin install the-last-mile@the-last-mile`, or from Anthropic's plugin directory | `/plugin install the-last-mile-tools@the-last-mile` (installs The Last Mile too) |
-| What you get | Every skill but sync: `/ship`, the rejection sweep, store listing, the status board as a table, see-it-work, screen atlas and the rest | Adds `sync` (keeps a project's copy of the skills current), `screen-history` (every version of your screens, with an Android walk recorder) and `ship-board` (the status board as an animated page you can open on your phone) |
+| What you get | Every skill but sync and connect-tools: `/ship`, the rejection sweep, store listing, the status board as a table, see-it-work, screen atlas and the rest | Adds `connect-tools` (connects the official MCP servers of the services your app uses), `sync` (keeps a project's copy of the skills current), `screen-history` (every version of your screens, with an Android walk recorder) and `ship-board` (the status board as an animated page you can open on your phone) |
 | Runs scripts of its own | No. Skills, references and code templates only | Yes, three, each a Markdown file you can read before it runs |
 
 Why two: Anthropic's plugin directory takes plugins from organizations it has not
 Verified only when they bundle no runnable scripts. So the directory carries the
 skills-only edition, and the add-on carries the scripts. If you came from the
-directory and want sync, the screen history or the animated board, add this marketplace
+directory and want connect-tools, sync, the screen history or the animated board, add this marketplace
 and install the add-on with the two commands above. Everything else in this repo
 (evals, checks, sync) is for working on the plugins.
 
-![Version](https://img.shields.io/badge/version-0.6.1-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Stage](https://img.shields.io/badge/status-early-orange)
+![Version](https://img.shields.io/badge/version-0.6.2-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Stage](https://img.shields.io/badge/status-early-orange)
 
 ## What `/ship` does
 
@@ -184,7 +184,7 @@ written for any stack; see-it-work is still Expo first.
 | screen-history (Tools add-on) | Keeps every version of what your app looks like, on your own machine: each release and each change on main, with before and after side by side and a plain note for every real change. Android flows are recorded tap by tap; iPhone is captured screen by screen |
 | ship-board (Tools add-on) | Draws the release status board `/ship` keeps as an animated page you can open on your phone, and a colored board in the terminal. Without it, `/ship status` shows the same board as a table |
 | feature-demo | Builds a tap-through demo of a feature in the app's own colours, so you can see it and argue with it before it ships |
-| connect-tools | Connects Claude to the services your app uses (RevenueCat, PostHog, Sentry, Expo and more) through their official MCP servers, from a checked list |
+| connect-tools (Tools add-on) | Connects Claude to the services your app uses (RevenueCat, PostHog, Sentry, Expo and more) through their official MCP servers, from a checked list |
 | research | Answers a question from official sources and files it where it will be read again |
 | set-goals | Writes the 6 week goal and closes the last cycle in a few lines |
 | port-feature | Brings a feature over from another of your own repos, adapted to this one |

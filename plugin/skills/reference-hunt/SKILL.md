@@ -59,9 +59,8 @@ source and platform you used.
    rules file first: if it says Mobbin is connected, use it. Otherwise look for
    Mobbin search tools in the tools you have (they search screens, flows, and
    sections of screens). Use them automatically; do not ask first. If the user wants to connect it, point them to
-   Mobbin's own setup guide for their tool
-   (https://docs.mobbin.com/mcp/clients/overview); it is a one time sign in with
-   their own account. Mobbin is recommended, not required. Plans and
+   the Mobbin connector in Claude's connector directory; it is a one time sign in
+   with their own account. Mobbin is recommended, not required. Plans and
    which plans include the agent connection are in the ship skill's
    `references/facts.md`; point the user there rather than quoting prices.
 2. **The user's own screenshots.** Ask for screenshots of the screen in two or three

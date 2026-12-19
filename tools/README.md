@@ -11,6 +11,8 @@ one command gets everything:
 
 ## What it adds
 
+- **connect-tools:** connects Claude to the official MCP servers of the services the
+  app uses (RevenueCat, PostHog, Sentry, Expo and more), from a checked list.
 - **screen-history:** every version of what the app looks like, on your own machine.
   An Android walk recorder taps through each flow, and a page builder compares each
   version with the one before and the last release.
@@ -26,7 +28,7 @@ every other skill works the same. Only these features need it.
 
 Anthropic's plugin directory takes plugins from organizations that are not Verified
 only when they hold no runnable scripts. The Last Mile in the directory is the
-skills-only edition. These features run scripts or pull skills from GitHub, so they live here. Each script
+skills-only edition. These features run scripts, pull skills from GitHub, or add MCP servers the directory cannot review, so they live here. Each script
 is a Markdown file with the code in one fenced block, so you can read every line
 before it runs; a skill pipes the block into Node from your project folder.
 
